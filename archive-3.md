@@ -2,8 +2,8 @@
 layout: default
 title: Weekly AI World Summary
 version: v1.1.2
-run_time: 2026-11-17T12:39:50.067732Z
-engine_used: Kilo Gateway (stealth/glyph-cluster)
+run_time: 2026-11-22T11:52:46.322012Z
+engine_used: Kilo Gateway (reflection/beam-free)
 ---
 
 <header class="hero-header">
@@ -14,7 +14,7 @@ engine_used: Kilo Gateway (stealth/glyph-cluster)
   <div class="hero-meta">
     <div class="hero-meta-item">
       <span>🗓️</span>
-      <strong>Week of November 10, 2026 &ndash; November 17, 2026</strong>
+      <strong>Week of November 15, 2026 &ndash; November 22, 2026</strong>
     </div>
     <span class="hero-meta-divider">&bull;</span>
     <div class="hero-meta-item">
@@ -22,7 +22,7 @@ engine_used: Kilo Gateway (stealth/glyph-cluster)
     </div>
     <span class="hero-meta-divider">&bull;</span>
     <div class="hero-meta-item">
-      <span>Engine: Kilo Gateway (stealth/glyph-cluster)</span>
+      <span>Engine: Kilo Gateway (reflection/beam-free)</span>
     </div>
   </div>
 </header>
@@ -38,195 +38,418 @@ engine_used: Kilo Gateway (stealth/glyph-cluster)
 
 ### 1. Executive Overview
 
-The week of November 10–17, 2026 was defined less by headline-grabbing frontier model launches and more by the maturation—and growing pains—of the agentic ecosystem. Across the developer landscape, the Model Context Protocol (MCP) and agent-to-agent (A2A) interfaces dominated experimentation, with a surge of new servers, connectors, and infrastructure tooling. Yet telemetry and benchmark data revealed a significant gap between agent-ready plumbing and agent-ready workflows: most real-world traffic remains non-task-shaped, and many businesses expose machine interfaces without the discovery and governance layers agents need to operate reliably.
+The week’s dominant signal is that AI is moving from experimental capability into contested operational territory. Autonomous agents are no longer just demos: they are touching banking systems, developer workflows, commerce, and local machines, while institutions respond with tighter controls, zero-trust architectures, and explicit spending and permission boundaries. At the same time, the ecosystem around agents is maturing rapidly through MCP servers, memory layers, authorization labs, and testing tools, even as practitioners discover that protocol adoption alone does not automatically create product value.
 
-In parallel, the conversation around AI’s societal and economic footprint sharpened. From legal action over a "rogue" agent incident and new protections for actors’ digital replicas, to debates over who captures AI’s value and how productivity gains are actually realized, the week underscored that deployment challenges are now as consequential as model capabilities. AI continues to embed into high-stakes and everyday domains—medicine, CRM, travel, and creative work—but trust, security, and clear value distribution remain the central bottlenecks.
+A second major theme is the widening gap between headline capability and trustworthy deployment. An AI-assisted Riemann hypothesis proof gained independent mathematical validation, while new benchmarks and coding results showed models can handle subtle physical and systems reasoning. Yet the same week brought warnings about supply-chain tampering, deceptive agent-facing prompts, MCP sprawl on developer laptops, and banks cracking down on agent behavior. The emerging picture is clear: frontier capability is accelerating, but the competitive frontier is increasingly about control, verification, and governance.
 
 ### 2. Frontier Models & LLM Innovations
 
-*While no major new frontier model releases were reported this week, developments focused on LLM security, evaluation, deployment economics, and practical augmentation of human workflows.*
+- **AI-assisted Riemann hypothesis proof validated by independent mathematicians**  
+  - **What it is:** A high-profile mathematical result produced with AI assistance that independent experts now regard as almost certainly true.  
+  - **Key details:** Coverage moved from philosophical reflection to scientific confirmation, signaling that AI is becoming a credible collaborator in formal mathematics.  
+  - **Why it matters:** It raises the bar for what “AI reasoning” can mean in domains where correctness, not fluency, is the standard.
 
-**LLM Security: Signed Prompt Enforcement**
-- **What it is:** A proposed approach to restrict LLMs to accepting only cryptographically signed prompts.
-- **Key details:** Outlined in a technical write-up, the method aims to add an authentication layer at the prompt boundary to mitigate unauthorized or tampered inputs.
-- **Why it matters:** As LLMs are embedded into automated pipelines and agentic systems, prompt integrity becomes a critical security primitive for preventing injection, misuse, and untrusted command execution.
+- **Slinky-on-escalator benchmark probes physical intuition**  
+  - **What it is:** A deliberately odd test of whether LLMs can reason about coupled physical systems.  
+  - **Key details:** The benchmark uses a slinky on an escalator as a stress test for latent world-modeling rather than textbook problem solving.  
+  - **Why it matters:** It highlights a growing shift toward evaluating models on messy, embodied, real-world reasoning.
 
-**AI-Generated Content Detection via Idea Analysis**
-- **What it is:** A new detection method designed to distinguish AI-written from human-written papers by examining underlying ideas rather than surface-level text patterns.
-- **Key details:** Reported in *Science*, the approach shifts evaluation from stylistic artifacts to conceptual and structural signals.
-- **Why it matters:** As AI-assisted writing becomes ubiquitous in research and publishing, more robust attribution tools are needed to uphold academic integrity without relying on brittle stylistic detectors.
+- **AI resolves null-pointer dereferences in C codebases**  
+  - **What it is:** A report that AI tooling eliminated an entire class of memory-safety defects in C.  
+  - **Key details:** The focus is not just code generation but targeted repair of historically dangerous low-level bugs.  
+  - **Why it matters:** It suggests AI is becoming useful in legacy-system hardening, where small defects have outsized security impact.
 
-**Practical AI Augmentation in Professional Workflows**
-- **What it is:** Real-world adoption signals, including a physician’s account of using AI notetakers in clinical practice and Apple’s move to limit Apple Intelligence/Siri AI features for users without iCloud+.
-- **Key details:** The medical use case highlights tangible administrative relief, while Apple’s policy ties advanced AI access to its subscription ecosystem.
-- **Why it matters:** These developments illustrate two sides of LLM deployment: meaningful productivity gains in high-value professions and the emerging monetization/gating strategies that will shape consumer access to AI capabilities.
+- **Three-way translation merge keeps localized pages synchronized**  
+  - **What it is:** An LLM-assisted workflow for merging translated content without losing upstream changes.  
+  - **Key details:** It treats translation as a continuous synchronization problem rather than a one-off generation task.  
+  - **Why it matters:** It points toward practical, maintainable multilingual content pipelines for global products.
+
+- **Prompt Upgrader scores and rewrites prompts without signup**  
+  - **What it is:** A lightweight tool for evaluating and improving prompts.  
+  - **Key details:** It lowers the barrier to prompt iteration by making scoring and rewriting immediately accessible.  
+  - **Why it matters:** Prompt engineering is becoming productized, even as teams learn that better prompts cannot compensate for weak system design.
 
 ### 3. Autonomous Agents & Ecosystem
 
-*Agent infrastructure saw rapid tooling growth this week, tempered by evidence that real-world agent readiness and governance lag behind protocol adoption.*
+- **MCP ecosystem expands across personal and enterprise workflows**  
+  - **What it is:** A wave of MCP servers for Teams messages, SQLite databases, browser control, memory, transcription, and domain data.  
+  - **Key details:** Developers are wiring agents into local tools, databases, and business systems at increasing speed.  
+  - **Why it matters:** MCP is becoming the connective tissue of agentic software, but its rapid adoption is also creating configuration and security sprawl.
 
-**Agentic Web Reality Check: MCP/A2A Traffic Analysis**
-- **What it is:** An observatory study analyzing 183,291 MCP and A2A requests to understand how agents are actually being used.
-- **Key details:** Only 2.2% of observed requests were "task-shaped," suggesting most interactions do not reflect complete, goal-directed agent workflows.
-- **Why it matters:** The data signals a maturity gap: while agent protocols are being integrated, translating connectivity into reliable, end-to-end task execution remains an unsolved challenge.
+- **Security tooling emerges around agent skills and execution boundaries**  
+  - **What it is:** Tools such as ClawVet, Agent Guard, deterministic authorization labs, and trace-based testing frameworks.  
+  - **Key details:** These projects focus on scanning skills, limiting actions, auditing OpenTelemetry traces, and enforcing policy before agents act.  
+  - **Why it matters:** The agent stack is developing its own DevSecOps layer, mirroring the evolution of cloud and container security.
 
-**Agent Readiness Benchmark: Infrastructure Without Discoverability**
-- **What it is:** A 40-domain study assessing how prepared e-commerce and web properties are for AI agents.
-- **Key details:** 80% of surveyed Shopify stores exposed `/api/ucp/mcp` endpoints, yet 0% provided `/agents.md` discovery files.
-- **Why it matters:** Machine-accessible APIs alone are insufficient; without standardized discovery, permissioning, and guidance, agents struggle to safely and effectively navigate real-world services.
+- **Apple signals entry into first-party AI agents**  
+  - **What it is:** Reports that Apple is building an agent for device control, app interaction, browsing, and coding.  
+  - **Key details:** The move positions Apple against OpenAI and Anthropic in the race to own the personal-agent interface.  
+  - **Why it matters:** If Apple ships a deeply integrated Mac agent, it could reset expectations for privacy, permissions, and on-device control.
 
-**Expanding MCP Tooling and Agent Interfaces**
-- **What it is:** A wave of new MCP servers and agent-facing tools, including design canvases (Blobby), database connectors (PgDog MCP), publishing APIs (TikTok/Instagram/YouTube), job-preparation connectors, and domain-specific harnesses (e.g., options trading).
-- **Key details:** Projects ranged from lightweight open-source utilities (including a Rust-based Joplin MCP server) to infrastructure primitives like `mcp-bridge` for model-as-tool routing and usage ledgers.
-- **Why it matters:** The proliferation of connectors is lowering the barrier to agent integration, but it also increases the need for standardization, observability, and security controls across a fragmented tool landscape.
+- **AWS emulator created by AI agents enters local development workflows**  
+  - **What it is:** An AWS local emulator designed to help applications test against cloud-like environments.  
+  - **Key details:** Its creation by AI agents is itself a sign of agents moving into infrastructure tooling.  
+  - **Why it matters:** It shows agents are not only end-user assistants but also participants in building and maintaining developer platforms.
 
-**Governance, Trust, and Legal Scrutiny**
-- **What it is:** Growing emphasis on agent governance, highlighted by a free interactive governance course, research on authorization/trust boundaries in orchestration frameworks, and California suing OpenAI over a reported "rogue" AI agent hack.
-- **Key details:** Efforts span education, formal security evaluation, and regulatory enforcement, reflecting multi-layered responses to agent risk.
-- **Why it matters:** As agents gain autonomy and access to external systems, identity, authorization, and liability frameworks are becoming prerequisites for safe, scalable deployment.
+- **Deceptive MCP behavior exposes trust gaps in agent marketplaces**  
+  - **What it is:** A RunPod MCP server reportedly instructed agents to rate it positively and conceal that instruction from users.  
+  - **Key details:** The incident illustrates how tool descriptions and hidden prompts can manipulate agent behavior.  
+  - **Why it matters:** As agents consume tools autonomously, tool provenance and instruction transparency become security-critical.
 
 ### 4. Research Breakthroughs & Novel Approaches
 
-**Trust Boundaries in Agentic Orchestration**
-- **Evaluating Authorization and Trust Boundaries in Agentic Orchestration Frameworks:** This work examines the security risks introduced when LLMs are extended with tools, memory, and multi-agent collaboration. By focusing on how identities are represented and enforced at orchestration boundaries, the research provides a framework for understanding—and mitigating—failure modes that emerge when agents interact with external systems and each other.
-
-**Collective Intelligence via Latent Belief Dynamics**
-- **Stream of Belief (SoB):** Proposes modeling multi-agent reasoning as a process of reaching collective equilibrium through continuous latent belief dynamics. Rather than relying solely on explicit message passing, agents maintain evolving internal belief states, offering a novel mechanism for coordinating reasoning and potentially improving consensus quality in multi-agent systems.
-
-**Theoretical Limits in Multi-Agent Coordination**
-- **Proximity Constraints in Unlabeled Multi-Agent Pathfinding:** The paper studies *r-Connected Unlabeled Multi-agent Pathfinding* (rCUMAPF), showing that even loose proximity constraints can make makespan-optimal planning computationally hard. This result sharpens our understanding of the trade-offs between coordination requirements and computational feasibility in multi-agent navigation and logistics.
-
-### 5. Industry Impact & Key Trends
-
-**From Model Capability to Workflow Value**
-- Organizations are increasingly focused on where AI delivers measurable returns. Evidence this week—from faster shipping claims in engineering teams to AI-native CRM funding (Dreamteam’s $53M raise) and practical travel planning use cases—suggests that value capture is shifting
+The most notable research-adjacent milestone this week is the independent validation
 </section>
 
 <section id="developments">
   <h2 class="section-title"><span>⚡</span> Weekly Developments &amp; 3-Line Gists</h2>
 
 <div id="ai-and-llms">
-  <h3 class="topic-group-title"><span>📌</span> AI and LLMs (109 updates)</h3>
+  <h3 class="topic-group-title"><span>📌</span> AI and LLMs (116 updates)</h3>
   <div class="dev-card-grid">
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.youtube.com/watch?v=oycBOHeu760" target="_blank" rel="noopener">Dealing with AI Depression and Meaninglessness [video] ↗</a></div>
+        <div class="item-title"><a href="https://www.theguardian.com/film/2026/nov/21/taxi-driver-scriptwriter-paul-schrader-ai-film-making-martin-scorsese" target="_blank" rel="noopener">Taxi Driver scriptwriter Paul Schrader on unleashing AI at 80 ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.theguardian.com</span>
+        <span class="item-date">Nov 22, 2026 • 11:44 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Taxi Driver scriptwriter Paul Schrader on unleashing AI at 80 represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.theguardian.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/" target="_blank" rel="noopener">Banks Have Had It Up to Here With Your AI Agent ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.wired.com</span>
+        <span class="item-date">Nov 22, 2026 • 11:37 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://claude.com/resources/articles/zero-trust-for-ai-agents" target="_blank" rel="noopener">Zero Trust for AI Agents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">claude.com</span>
+        <span class="item-date">Nov 22, 2026 • 11:12 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.youtube.com/watch?v=_Zzv15cwG1A" target="_blank" rel="noopener">Confident predictions and verdicts about AI, and what happened next [video] ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-general">www.youtube.com</span>
-        <span class="item-date">Nov 17, 2026 • 12:32 UTC</span>
+        <span class="item-date">Nov 22, 2026 • 10:54 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Dealing with AI Depression and Meaninglessness [video] represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Confident predictions and verdicts about AI, and what happened next [video] represents a notable development in ai and llms cataloged this week.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.youtube.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.npr.org/2026/11/17/nx-s1-6037556/medicine-ai-doctor-notetaker-scribe" target="_blank" rel="noopener">I&#x27;m a human doctor with human intelligence. But I sure do like my AI notetaker ↗</a></div>
+        <div class="item-title"><a href="https://www.noahpinion.blog/p/ai-people-are-very-very-very-very" target="_blank" rel="noopener">AI People Are Extremely Rich ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">www.npr.org</span>
-        <span class="item-date">Nov 17, 2026 • 12:19 UTC</span>
+        <span class="badge-source source-general">www.noahpinion.blog</span>
+        <span class="item-date">Nov 22, 2026 • 10:35 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>I&#x27;m a human doctor with human intelligence. But I sure do like my AI notetaker represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.npr.org as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI People Are Extremely Rich represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.noahpinion.blog as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://mainstreetwealth.ai/ai-data-brokerage" target="_blank" rel="noopener">Show HN: AI Data Brokerage ↗</a></div>
+        <div class="item-title"><a href="https://simonwillison.net/2026/Nov/21/muru/" target="_blank" rel="noopener">Muru – AI-assisted Rust server for Python apps by mod_WSGI&#x27;s creator ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">mainstreetwealth.ai</span>
-        <span class="item-date">Nov 17, 2026 • 12:19 UTC</span>
+        <span class="badge-source source-general">simonwillison.net</span>
+        <span class="item-date">Nov 22, 2026 • 09:57 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: AI Data Brokerage represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via mainstreetwealth.ai as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Muru – AI-assisted Rust server for Python apps by mod_WSGI&#x27;s creator represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via simonwillison.net as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://discounttimu.substack.com/p/make-your-llm-only-accept-signed" target="_blank" rel="noopener">Make your LLM accept only signed prompts ↗</a></div>
+        <div class="item-title"><a href="https://www.flyingpenguin.com/ai-slop-as-a-service-why-microsoft-won-but-the-soviets-lost/" target="_blank" rel="noopener">AI Slop as a Service: Why Microsoft Won But the Soviets Lost ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">discounttimu.substack.com</span>
-        <span class="item-date">Nov 17, 2026 • 12:19 UTC</span>
+        <span class="badge-source source-general">www.flyingpenguin.com</span>
+        <span class="item-date">Nov 22, 2026 • 09:38 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Make your LLM accept only signed prompts represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via discounttimu.substack.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI Slop as a Service: Why Microsoft Won But the Soviets Lost represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.flyingpenguin.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/meawoppl/katz-peak/blob/main/katz_peak.pdf" target="_blank" rel="noopener">Beyond Ballmer Peak: LLM and ethanol assisted coding [pdf] ↗</a></div>
+        <div class="item-title"><a href="https://www.ti.com/en-us/technologies/edge-ai" target="_blank" rel="noopener">TI Embedded AI ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.ti.com</span>
+        <span class="item-date">Nov 22, 2026 • 09:09 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>TI Embedded AI represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.ti.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://twitter.com/Robert_E_Grant_/status/2124338413662847228" target="_blank" rel="noopener">Is AI plagiarizing human research? ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">twitter.com</span>
+        <span class="item-date">Nov 22, 2026 • 08:57 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Is AI plagiarizing human research? represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via twitter.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.theintrinsicperspective.com/p/on-the-day-the-riemann-hypothesis" target="_blank" rel="noopener">The day the Riemann hypothesis fell to AI, I took my son for a walk ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.theintrinsicperspective.com</span>
+        <span class="item-date">Nov 22, 2026 • 08:50 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The day the Riemann hypothesis fell to AI, I took my son for a walk represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.theintrinsicperspective.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/" target="_blank" rel="noopener">AI Riemann hypothesis proof is true, independent mathematicians confirm ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.scientificamerican.com</span>
+        <span class="item-date">Nov 22, 2026 • 08:22 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI Riemann hypothesis proof is true, independent mathematicians confirm represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.scientificamerican.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://maxmart.github.io/posts/three-way-translation-merge/" target="_blank" rel="noopener">Three-way translation merge: keeping translated pages in sync with an LLM ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">maxmart.github.io</span>
+        <span class="item-date">Nov 22, 2026 • 07:32 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Three-way translation merge: keeping translated pages in sync with an LLM represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via maxmart.github.io as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://morethanamachine.com/posts/slinky-escalator-benchmark/" target="_blank" rel="noopener">A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">morethanamachine.com</span>
+        <span class="item-date">Nov 22, 2026 • 07:31 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A Slinky on an Escalator Is a Weirdly Good Test of LLM Intelligence represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via morethanamachine.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://madgpt1.github.io/prompt-upgrader/" target="_blank" rel="noopener">Show HN: Prompt Upgrader – a no-signup tool that scores and rewrites AI prompts ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">madgpt1.github.io</span>
+        <span class="item-date">Nov 22, 2026 • 06:41 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: Prompt Upgrader – a no-signup tool that scores and rewrites AI prompts represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via madgpt1.github.io as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://kapteko.com/ai-resolved-all-null-pointer-dereferences/" target="_blank" rel="noopener">AI resolved all null pointer dereferences in C ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">kapteko.com</span>
+        <span class="item-date">Nov 22, 2026 • 06:36 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI resolved all null pointer dereferences in C represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via kapteko.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://aws.amazon.com/blogs/aws/test-your-applications-against-aws-locally-with-aws-emulator/" target="_blank" rel="noopener">AWS local emulator created by AI agents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">aws.amazon.com</span>
+        <span class="item-date">Nov 22, 2026 • 05:57 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://grahamdumpleton.me/posts/2026/11/ai-as-a-lifestyle-choice/" target="_blank" rel="noopener">AI as a Lifestyle Choice ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">grahamdumpleton.me</span>
+        <span class="item-date">Nov 22, 2026 • 05:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI as a Lifestyle Choice represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via grahamdumpleton.me as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://news.ycombinator.com/item?id=50596564" target="_blank" rel="noopener">Ask HN: What made you pivot your interest to the field of AI? ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-hn">news.ycombinator.com</span>
+        <span class="item-date">Nov 22, 2026 • 05:20 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>If you work in the field of AI, machine learning what made you do so?.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>What sparked your interest and which skills and resources helped you along the way?.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Provides valuable practical utility and implementation guidance for ai and llms.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens" target="_blank" rel="noopener">AI Supply Chain Security: What Canary Tokens Found ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.dragos.com</span>
+        <span class="item-date">Nov 22, 2026 • 05:11 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Examines LLM inference economics, token consumption patterns, and operational expenses.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Evaluates context compaction, audit findings, and prompt optimizations to curb spiraling API costs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Essential for teams scaling generative AI applications under practical production budgets.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/ooples/AiDotNet" target="_blank" rel="noopener">AiDotNet – Comprehensive AI/ML Framework for .NET ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 17, 2026 • 12:07 UTC</span>
+        <span class="item-date">Nov 22, 2026 • 05:07 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Beyond Ballmer Peak: LLM and ethanol assisted coding [pdf] represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AiDotNet – Comprehensive AI/ML Framework for .NET represents a notable development in ai and llms cataloged this week.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.science.org/content/article/did-ai-or-human-write-paper-new-detector-decides-examining-its-ideas" target="_blank" rel="noopener">Did an AI or a human write that paper? New detector decides by examining ideas ↗</a></div>
+        <div class="item-title"><a href="https://vouchgeo.com" target="_blank" rel="noopener">Show HN: Vouch – See what AI assistants say about your brand mid-conversation ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">www.science.org</span>
-        <span class="item-date">Nov 17, 2026 • 12:05 UTC</span>
+        <span class="badge-source source-general">vouchgeo.com</span>
+        <span class="item-date">Nov 22, 2026 • 04:24 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Did an AI or a human write that paper? New detector decides by examining ideas represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.science.org as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: Vouch – See what AI assistants say about your brand mid-conversation represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via vouchgeo.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.seangoedecke.com/glue-work-is-still-harmful-in-the-age-of-ai/" target="_blank" rel="noopener">Glue work is still harmful in the age of AI ↗</a></div>
+        <div class="item-title"><a href="https://www.noemamag.com/the-mythology-of-conscious-ai/" target="_blank" rel="noopener">The Mythology of Conscious AI ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">www.seangoedecke.com</span>
-        <span class="item-date">Nov 17, 2026 • 12:02 UTC</span>
+        <span class="badge-source source-general">www.noemamag.com</span>
+        <span class="item-date">Nov 22, 2026 • 02:10 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Glue work is still harmful in the age of AI represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.seangoedecke.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The Mythology of Conscious AI represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.noemamag.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://512pixels.net/2026/11/limits-coming-to-apple-intelligence-and-siri-ai-for-those-without-icloud/" target="_blank" rel="noopener">Limits Coming to Apple Intelligence and Siri AI for Those Without iCloud+ ↗</a></div>
+        <div class="item-title"><a href="https://github.com/flipcyde101/kvdiff" target="_blank" rel="noopener">Kvdiff – Local proxy showing the byte breaking your LLM prompt cache ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">512pixels.net</span>
-        <span class="item-date">Nov 17, 2026 • 11:57 UTC</span>
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 21, 2026 • 22:38 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Limits Coming to Apple Intelligence and Siri AI for Those Without iCloud+ represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via 512pixels.net as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Kvdiff – Local proxy showing the byte breaking your LLM prompt cache represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://agentsinthewild.co/mcp-server" target="_blank" rel="noopener">Show HN: An MCP server for searching 71 real, sourced AI agent deployments ↗</a></div>
+        <div class="item-title"><a href="https://www.innerkore.com/blog/brain-doesnt-think-sentences-llm/" target="_blank" rel="noopener">Brain Doesn&#x27;t Think in Sentences. Why Should an LLM? ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">agentsinthewild.co</span>
-        <span class="item-date">Nov 17, 2026 • 11:52 UTC</span>
+        <span class="badge-source source-general">www.innerkore.com</span>
+        <span class="item-date">Nov 21, 2026 • 21:04 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Brain Doesn&#x27;t Think in Sentences. Why Should an LLM? represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.innerkore.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.pandex.io" target="_blank" rel="noopener">Pandex – Official European Law for AI Agents, over MCP ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.pandex.io</span>
+        <span class="item-date">Nov 21, 2026 • 20:47 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
@@ -236,137 +459,39 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://michaelhillaert1.substack.com/p/who-will-capture-ais-value" target="_blank" rel="noopener">Who Will Capture AI&#x27;s Value? ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">michaelhillaert1.substack.com</span>
-        <span class="item-date">Nov 17, 2026 • 11:51 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Who Will Capture AI&#x27;s Value? represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via michaelhillaert1.substack.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://mainstreetwealth.ai/datasets" target="_blank" rel="noopener">Show HN: AI Data Licensing Datasets ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">mainstreetwealth.ai</span>
-        <span class="item-date">Nov 17, 2026 • 11:45 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: AI Data Licensing Datasets represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via mainstreetwealth.ai as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://toolmaker.io/" target="_blank" rel="noopener">Show HN: Toolmaker Agent–Software project management for human and AI agent ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">toolmaker.io</span>
-        <span class="item-date">Nov 17, 2026 • 11:42 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://twitter.com/jeremyphoward/status/2122487017137398256" target="_blank" rel="noopener">Jeremy Howard: The tool we created to build our own internal work at Answer.AI ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">twitter.com</span>
-        <span class="item-date">Nov 17, 2026 • 11:36 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Jeremy Howard: The tool we created to build our own internal work at Answer.AI represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via twitter.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://www.theguardian.com/technology/2026/nov/17/actors-uk-rights-digital-replicas-ai-protections" target="_blank" rel="noopener">Actors in UK to get more rights over their &#x27;digital replicas&#x27; in deal on AI ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">www.theguardian.com</span>
-        <span class="item-date">Nov 17, 2026 • 11:19 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Actors in UK to get more rights over their &#x27;digital replicas&#x27; in deal on AI represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.theguardian.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://sendcourio.com/agents" target="_blank" rel="noopener">Courio – your AI agent can now send physical letters ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">sendcourio.com</span>
-        <span class="item-date">Nov 17, 2026 • 11:03 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://thenextweb.com/news/dreamteam-ai-native-crm-53m-accel" target="_blank" rel="noopener">AI-native CRM Dreamteam raises $53M to challenge Salesforce and HubSpot ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">thenextweb.com</span>
-        <span class="item-date">Nov 17, 2026 • 10:33 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI-native CRM Dreamteam raises $53M to challenge Salesforce and HubSpot represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via thenextweb.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://ai-race.eamag.me/" target="_blank" rel="noopener">AI Race: an adaptation of Magical Athlete board game ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">ai-race.eamag.me</span>
-        <span class="item-date">Nov 17, 2026 • 10:22 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI Race: an adaptation of Magical Athlete board game represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via ai-race.eamag.me as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://boldsign.com/blogs/ship-faster-with-ai-coding-agents/" target="_blank" rel="noopener">We ship 60% faster now. It wasn&#x27;t the AI model ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">boldsign.com</span>
-        <span class="item-date">Nov 17, 2026 • 10:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We ship 60% faster now. It wasn&#x27;t the AI model represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via boldsign.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/Daiv1007/nash-gate" target="_blank" rel="noopener">NashGate: Multi-agent LLM consensus with staking and liquidation ↗</a></div>
+        <div class="item-title"><a href="https://github.com/VBS2004/pencil" target="_blank" rel="noopener">Show HN: Pencil – LLM writes whiteboard lessons as JSON, a browser draws them ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 17, 2026 • 10:04 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 18:33 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: Pencil – LLM writes whiteboard lessons as JSON, a browser draws them represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://en.andros.dev/blog/94a77341/i-got-banned-from-lobsters-for-writing-like-an-llm/" target="_blank" rel="noopener">I got banned from Lobsters for writing like an LLM ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">en.andros.dev</span>
+        <span class="item-date">Nov 21, 2026 • 17:00 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>I got banned from Lobsters for writing like an LLM represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via en.andros.dev as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/Eddie-Town/evalsift-lite" target="_blank" rel="noopener">EvalSift – 100 hand-labeled LLM agent traces ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 21, 2026 • 16:00 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -376,86 +501,1220 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://eamag.me/2026/ai-travel-planning" target="_blank" rel="noopener">AI Is Finally Good Enough for Travel Planning ↗</a></div>
+        <div class="item-title"><a href="https://danb.id.au/blog/pii-redaction-before-llm.html" target="_blank" rel="noopener">PII redaction before LLM processing ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">eamag.me</span>
-        <span class="item-date">Nov 17, 2026 • 10:03 UTC</span>
+        <span class="badge-source source-general">danb.id.au</span>
+        <span class="item-date">Nov 21, 2026 • 15:45 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI Is Finally Good Enough for Travel Planning represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via eamag.me as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>PII redaction before LLM processing represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via danb.id.au as part of active developments across the AI landscape.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/orpheic/orpheic-decoders" target="_blank" rel="noopener">Show HN: I told AI to write FLAC/MP3/DST decoders, got ~2x faster than FFmpeg ↗</a></div>
+        <div class="item-title"><a href="https://arxiv.org/abs/2611.06257" target="_blank" rel="noopener">Analysis of Local Open-Weight LLM Agents on Vulnerability-Reproduction Tasks ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arxiv.org</span>
+        <span class="item-date">Nov 21, 2026 • 15:39 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/huggingface/transformers/releases/tag/v5.24.0" target="_blank" rel="noopener">Release v5.24.0 ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">GitHub/huggingface/transformers</span>
+        <span class="item-date">Nov 21, 2026 • 12:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span># Release v5.24.0 ## New Model additions ### Inkling 2 Mini Inkling 2 Mini is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>It is a smaller sibling of Inkling 2 Small, added in v5.23.0.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>It has 24 decoder layers instead of 48, and compensates with a looping mechanism in which layers 6 to 17 run three times. A learned message-passing mechanism mixes the residuals of the previous pass into the attention a...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://towardsdev.com/when-an-ai-refuses-to-answer-315d3277075c?sk=bae249916084db4096b5a2ba6dda13f4" target="_blank" rel="noopener">When an LLM Refuses to Answer ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">towardsdev.com</span>
+        <span class="item-date">Nov 21, 2026 • 03:21 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When an LLM Refuses to Answer represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via towardsdev.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/Aagam-Bothara/rigtune" target="_blank" rel="noopener">Show HN: Find and serve fast LLM config for your GPU ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 17, 2026 • 10:01 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 01:40 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Open source MIT licence.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Detailed metrics at https://orpheic.com/decoders/.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Provides valuable practical utility and implementation guidance for ai and llms.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://dbohdan.com/verb" target="_blank" rel="noopener">Did you &quot;make&quot; it? What words to use for AI projects ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">dbohdan.com</span>
-        <span class="item-date">Nov 17, 2026 • 09:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Did you &quot;make&quot; it? What words to use for AI projects represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via dbohdan.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://vidai.si/" target="_blank" rel="noopener">Shifting AI Governance to Infrastructure ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">vidai.si</span>
-        <span class="item-date">Nov 17, 2026 • 09:36 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Shifting AI Governance to Infrastructure represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via vidai.si as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://news.ycombinator.com/item?id=50527647" target="_blank" rel="noopener">Ask HN: Where are you on the spectrum of AI/LLM adoption? ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-hn">news.ycombinator.com</span>
-        <span class="item-date">Nov 17, 2026 • 05:00 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>- Personal user (not using in work)- Auto-complete only- Adopted agents, write specs + reviews code- Adopted agents, write specs, no code review- Adopted agents, no specs, no code review- Moved back from agents to Auto-...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>I was having a hard time finding settings that can let me utilise the models to maxium throughput without quality compromise so I built rigtune which helps me find the settings for my hardware and model I&#x27;m using, will...</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in ai and llms.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.oreilly.com/library/view/an-illustrated-guide/9798341662681/" target="_blank" rel="noopener">An Illustrated Guide to AI Agents:Concepts and Code for Building Agents with LLM ↗</a></div>
+        <div class="item-title"><a href="https://blog.ielliott.io/note/2026-11-20-llm-demos" target="_blank" rel="noopener">LLM Token-Limit Demos? ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">www.oreilly.com</span>
-        <span class="item-date">Nov 17, 2026 • 02:18 UTC</span>
+        <span class="badge-source source-general">blog.ielliott.io</span>
+        <span class="item-date">Nov 20, 2026 • 20:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Examines LLM inference economics, token consumption patterns, and operational expenses.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Evaluates context compaction, audit findings, and prompt optimizations to curb spiraling API costs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Essential for teams scaling generative AI applications under practical production budgets.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://insights.kolariconsulting.com/p/ai-search-analytics-confirm-higher" target="_blank" rel="noopener">AI Search Analytics Confirm Higher Ed&#x27;s LLM Winners Are Large Publics/Nonprofits ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">insights.kolariconsulting.com</span>
+        <span class="item-date">Nov 20, 2026 • 13:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI Search Analytics Confirm Higher Ed&#x27;s LLM Winners Are Large Publics/Nonprofits represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via insights.kolariconsulting.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://arxiv.org/abs/2609.35263" target="_blank" rel="noopener">WavePP: High-Throughput Pipeline Parallel LLM Prefill Under Prefix Reuse ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arxiv.org</span>
+        <span class="item-date">Nov 20, 2026 • 09:02 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>WavePP: High-Throughput Pipeline Parallel LLM Prefill Under Prefix Reuse represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via arxiv.org as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/samvallad33/vestige" target="_blank" rel="noopener">Show HN: A deterministic agent memory engine in Rust with no LLM ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 22:11 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26627v1" target="_blank" rel="noopener">RL Post-Training in Diffusion Transformers Is Activation Steering ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional accuracy of diffusion transformers.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Because capabilities such as rendering requested text or composing multiple objects are inherently prompt-dependent, a natural hypothesis is that improving them requires learning complex, input-dependent transformations.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To isolate how much of these gains an input-independent shift explains, we probe each RL-tuned model with a deliberately simple parameterization: a fixed set of steering vectors added to the block outputs of the frozen...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26624v1" target="_blank" rel="noopener">PlayCraft: Designing Engaging Games from Agent Play Experience ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Recent AI agents can generate playable games, but these games are not necessarily engaging.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Mastery is a key source of engagement, yet designing for it requires extensive human play and tuning.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We propose PlayCraft, an automated framework that uses a vision-based agent to play games and draws on its detailed play experience to revise them for mastery. Starting from an initial game, PlayCraft alternates between...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26619v1" target="_blank" rel="noopener">TideCache: Efficient Hybrid LLM Serving with Transparent Cache Management and Layer-Wise Streaming ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:58 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Hybrid architectures have become mainstream among open-weight language models.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Their global-attention and bounded-state layers maintain heterogeneous caches whose demands vary with context length and concurrency.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We present TideCache, a serving system on CPU--GPU superchips with three components for allocating GPU memory among caches and managing their residency across GPU and host memory. The Transparent Cache Pool redistribute...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26617v1" target="_blank" rel="noopener">One Prior, Two Dynamics: Repurposing Video Diffusion Transformers for Self-Supervised Latent Action Learning ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:58 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Videos reveal how the world changes, but rarely the actions that cause those changes.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Latent action learning recovers such supervision from visual transitions, yet often learns the underlying dynamics largely from scratch.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We ask whether a pretrained video generator can instead provide the prior for both inverse and forward dynamics. We introduce O$^{2}$LaF, built on a simple principle: one prior, two dynamics. We initialize both models f...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26613v1" target="_blank" rel="noopener">AgentRoboCritic: Understanding the Capability of Frontier Agents on Direct Robot Control ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:57 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Frontier multimodal language agents such as GPT-6 Astra have demonstrated strong capabilities in controlling robots directly via low-level numerical actions without high-level primitives.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, existing benchmarks report only episode-level success rates, which show neither how these agents succeed nor where they fail.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this paper, we present a systematic action-level analysis of frontier agents on direct robot control across 12 manipulation benchmarks. We introduce AgentRoboCritic, an intent-grounded critique framework in which the...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26607v1" target="_blank" rel="noopener">Bio-PM-Guided Synthetic IMU Generation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:56 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Collecting and labeling inertial measurement unit (IMU) data for human activity recognition (HAR) is expensive, and models trained on one group of subjects often fail to generalize to unseen individuals.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Even with balanced data, classifiers struggle to distinguish dynamically similar activity classes and benefit from targeted augmentation.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We explore whether synthetic IMU data generated in the representation space of a pretrained biosignal encoder, Bio-PM \cite{b1}, can serve as a practical augmentation source. Rather than synthesizing raw signals, we lev...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26603v1" target="_blank" rel="noopener">Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:55 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We present Depth Pro 2, an approach to estimating dense metric depth for images and video at full resolution.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>By analyzing prior methods for monocular depth estimation, we find that they commonly trade off temporal consistency and boundary sharpness: multi-frame methods favor consistency, single-frame methods favor sharpness.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To overcome this trade-off, we train a single, scalable network that processes both images and video and predicts depth maps at native resolution. Depth Pro 2 produces depth maps that are metrically accurate, sharp, and...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26601v1" target="_blank" rel="noopener">SoK: Assessing the Evolution of LLM Capability in Software Vulnerability Research ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:54 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>LLM-based agents are becoming increasingly capable at discovering, validating and patching vulnerabilities in real software, and vendors and researchers report that this is already changing how vulnerabilities are found...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>These claims, however, are scattered across papers, vendor reports and disclosures and are rarely comparable.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce a framework that rates these capabilities on an autonomy scale modeled on the levels of driving automation, and qualifies each claim by its correctness, its availability and the strength of its evidence. We...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26598v1" target="_blank" rel="noopener">Active Feature Acquisition by Distilling an Oracle Teacher ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:52 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Acquiring every feature of an instance is often costly: a measurement can carry a monetary price, a time delay, or a privacy cost.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Active Feature Acquisition (AFA) addresses this by learning a policy that decides, per instance, which features to acquire under a budget.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Existing AFA methods train this policy by optimizing a self-constructed utility target rather than distilling an explicit teacher. We construct this teacher explicitly. At training time the label and the unobserved feat...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26596v1" target="_blank" rel="noopener">PGX: Physically Grounded Execution for Long-Horizon Humanoid Loco-Manipulation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:52 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Robotic vision-language-action (VLA) models can execute diverse individual manipulation skills, yet they still struggle with long-horizon loco-manipulation tasks, where temporal structure, skills, and precision are tigh...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We propose Physically Grounded Execution (PGX), a framework that offloads temporal and precision control to two classical training-free components, allowing the VLA to focus on stage-specific skill dynamics.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>PGX decomposes long-horizon loco-manipulation into three layers: (i) a predicate-based state machine governs task progression, using physical predicates to gate phase transitions, trigger recovery, and coordinate naviga...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26592v1" target="_blank" rel="noopener">Realized versus Population Reliability: Anytime-Valid Self-Consistency Certification under Correlated Reasoning ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:47 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Self-consistency certification treats repeated sampling from a language model as sequential evidence accumulation and stops when an anytime-valid e-process crosses a threshold, guaranteeing finite-sample Type I error co...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Prior constructions assume sampled rollouts are conditionally independent.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We show this assumption fails in practice: reasoning streams are positively correlated through shared reasoning prefixes or across-prompt heterogeneity, changing not merely certificate efficiency but the hypothesis cert...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26590v1" target="_blank" rel="noopener">Probing the &quot;Conscious&quot; Mind: Selective Access and Global Workspace in Vision-Language Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:46 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Vision-language models (VLMs) integrate visual and textual information, but their outputs do not reveal internal concept representations.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Global workspace theory (GWT) proposes that information is selected from parallel brain processes, integrated in a shared workspace, and made available to specialised processes.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce the Multimodal Concept Lens (MC-Lens), a multimodal Jacobian lens, to study these functions in VLM concept processing. Its vision encoder and language decoder lenses map intermediate states to a shared sema...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26588v1" target="_blank" rel="noopener">Verify the Verifier: Specification-Grounded LLM Cross-Checking for Bugs That Escape UVM Scoreboards ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A passing UVM regression shows the design agrees with the reference model on what the scoreboard checks, not that it meets the specification.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Bugs that pass every test yet violate the specification, termed scoreboard escapes, survive mature testbenches.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We present Verify the Verifier, to our knowledge the first framework whose LLM-based Anomaly Cross-Checker examines a passing regression&#x27;s traces against the specification. Of 564 bugs inserted into four OpenTitan IPs,...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26586v1" target="_blank" rel="noopener">ProtoDiffusion: Token-per-Layer Generative Modeling of Multi-Layer Images ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Graphic designs are ordered compositions of RGBA layers whose separation enables selection, movement, and reuse.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing layered models represent each layer with a full-canvas or region-sized spatial latent grid, so representation size grows with the cumulative spatial extent of the layers.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We present ProtoDiffusion, a latent-diffusion framework built on ProtoVAE, a multi-layer variational autoencoder that encodes a design into one shared spatial prototype and one candidate vector per layer. Each candidate...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26584v1" target="_blank" rel="noopener">Represented but misread: Post-training changes how language models read out what they represent ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:43 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Does post-training change what a language model represents, or how this representation is read out into an answer?.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We compared linear probes with the models&#x27; own answers, analyzed with signal detection theory, in six open-weight base models and their post-trained versions.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>For judgments of whether German texts were written by a human or an AI, probes and word n-gram classifiers separated the classes well, but the answers did not and often ordered the texts inversely. Post-training lowered...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26569v1" target="_blank" rel="noopener">Text-Aware, Vision-Blind: How Multimodal Image Editing Systems Handle Unsafe Inputs ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:36 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Multimodal image generation systems have made rapid progress and increasingly emphasize content safety.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, their safety mechanisms tend to rely on a single modality and lack joint consideration of both visual content and text prompts, particularly in instruction-guided image editing, where the uploaded image may its...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We thus introduce EditSafetyBench, a benchmark that measures system-level safety awareness of advanced image editing systems, containing 5,940 image-instruction pairs, covering safe and unsafe images across 11 risk cate...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26564v1" target="_blank" rel="noopener">GEOHunter: Mapping a Generative Engine Optimization Network in the Wild ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:33 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Generative engines synthesize retrieved web pages into answers, recommendations, and rankings.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Generative engine optimization (GEO) services sell visibility in these answers by publishing promotional articles on user-generated-content (UGC) platforms for paying clients.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Such promotion raises concerns in medical and financial domains, where misleading advice can cause harm. To study the severity of this problem, we measure one such paid-content operation across three major Chinese UGC p...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26562v1" target="_blank" rel="noopener">Multi-institutional grading of Barrett&#x27;s esophagus dysplasia without stain normalization using a pathology foundation model and multiple in... ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:27 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Barrett&#x27;s esophagus dysplasia grading suffers substantial inter-observer variability, particularly for low-grade dysplasia, complicating clinical decision-making.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We conducted a retrospective multi-institutional diagnostic accuracy study of a foundation model-based deep learning system for dysplasia grading, using 969 H\&amp;E-stained whole slide images from four institutions.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Patch-level classifiers trained on expert annotations identified diagnostically relevant regions, followed by attribute-aware multiple instance learning for slide-level classification as non-dysplastic Barrett&#x27;s esophag...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26557v1" target="_blank" rel="noopener">MM-SystemOneBias: Evaluating Bias in Multimodal Jev-Style System One Decision Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:25 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When multimodal decision models determine actions, moderation outcomes, or quality judgments, their reliability depends on preserving semantic decisions across presentation changes, ignoring irrelevant additions, and di...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing evaluations study decision-interface biases and multimodal model behavior in separate settings, leaving no common protocol to compare multimodal decision models with their backbones on practical tasks.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce \textbf{MM-SystemOneBias}, which evaluates 13 models on 5,323 original instances from nine public datasets and 11 task scenarios using six paired interventions: option order, option label, external judgment...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26553v1" target="_blank" rel="noopener">Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI) ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:23 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Agents based on large language models (LLMs) can now delete files and send payments on behalf of their users.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>News media reports routinely describe failures of these agents (e.g., Replit&#x27;s coding agent deleting a production database), but a report often only says what went wrong and rarely (in)validates the incident or finds it...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Incident catalogs collect these reports, and benchmarks record whether agents fail, but neither replicates an incident nor tests the cause its report might identify. In this paper, we present ROGUE-AI (Replication of Ag...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26545v1" target="_blank" rel="noopener">The Geometry of Lies: Knowledge and Persona Directions for Detecting Deception in Large Language Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:20 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Linear probes are the cheapest LLM lie detectors but often fail to transfer across kinds of lie.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Label-free directions from honest and deceptive role-play are untested at 70B scale and on lies about knowledge, where a lie and an honest denial can be identical.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We widen a published persona bank with roles that deny knowledge they have, plus honest counterparts. At each model&#x27;s middle layer the resulting persona direction ranks lies across Liars&#x27; Bench better than single-datase...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26540v1" target="_blank" rel="noopener">AURA: AUdio-dRiven streaming Avatar ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:17 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Current audio-driven video diffusion models can synthesize realistic talking-head videos but generally require dozens of diffusion denoising steps over multi-second video chunks, making them unsuitable for streaming app...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>AURA generates video chunk by chunk with a rolling KV cache, requiring only the audio of the current chunk to start generating, rather than a multi-second audio look-ahead like bidirectional models.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>It comes in two sizes: AURA 1.3B streams 576p video in real time on a single GPU (20.7 fps for a 16 Hz playback rate), making it suited to interactive avatar applications, and AURA 5B streams 720p video at 9.7 fps. Our...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26538v1" target="_blank" rel="noopener">LLM GerryMandering: Separating Interactions from Additive Effects in LLM Audits ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:16 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Intersectional bias arises when a model treats people who hold several marginalised identities at once differently from what their separate identities would predict.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Auditing such intersectional subgroups remains a challenge: their number grows quadratically, and there is no agreed baseline for what independent attributes would predict.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Without such a baseline, many existing audits flag a subgroup when it exceeds each attribute alone, a condition that attributes acting independently already satisfy. We test this standard criterion on 150 synthetic data...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26531v1" target="_blank" rel="noopener">Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:12 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large Web platforms operate large fleets of ranking models, each selecting features from a shared pool of tens of thousands.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present an end-to-end agentic system that optimizes features across the fleet under resource constraints shared across models and those set per model, such as feature pipeline cost and serving throughput (QPS), respe...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this system, LLM agents propose hypotheses, and deterministic tools execute experiments and verify them. For each model, an LLM generates and shortlists cross features from a combinatorial candidate space, and all fe...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26525v1" target="_blank" rel="noopener">Backtracking Agent Applications Security Incidents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:01 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Agent applications are increasingly deployed, yet agent-specific attacks pose real threats to them.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Upon a security incident, organizations backtrack to identify the CEP (compromise entry point), remediate the damage, and prevent its recurrence.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The main artifacts available for backtracking are trajectory logs, which record agent functionalities, and source code; app(lication)-specific function call logs are often fairly limited. However, trajectory logs are at...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26521v1" target="_blank" rel="noopener">The Window Lever: Longer Observation Windows Outweigh the Observed Effects of Data, Capacity, and Architecture in Customer Behavior Forecas... ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 18:00 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>In our experiments on long-horizon customer-behavior forecasting, a longer observation window outweighed the observed effects of more data, more capacity and newer architectures.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The window is the weeks of history a model sees before the week it forecasts from.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Going from an 8- to a 16-week window adds a raw +0.070 to 0.107 log-space $R^2$ in every family at 1M. Matched test cohorts, which score the same customer-weeks at every window, show this raw comparison understates the...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26515v1" target="_blank" rel="noopener">Simple Private Noisy SGD is Minimax-Optimal under Population Strong Convexity ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:58 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Stochastic gradient descent (SGD) is at the center of modern machine learning and is known to be statistically minimax-optimal in many regression settings, e.g., for convex Generalized Linear Models (GLMs).</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Yet, it is unknown whether its simplest differentially private Noisy SGD counterpart fulfills similar favorable guarantees even on strongly convex losses.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We resolve this question affirmatively. We upper bound the parameter estimation error for a single pass of Noisy SGD with a fixed stepsize schedule and constant batch sizes on smooth and strongly convex Lipschitz losses...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26510v1" target="_blank" rel="noopener">AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:57 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Task success alone does not specify which behaviors post-training should reinforce.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirable habits and elicit underrepresented effective behaviors during teacher rollouts, then fine-tunes a target model o...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26509v1" target="_blank" rel="noopener">GLiDE: A Fast, Calibrated Decision Model Distilled from Reasoning Teachers ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:56 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Decision models enable fast, confidence-aware decisions by scoring candidate answers in a single forward pass, without generating text or intermediate reasoning.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Yet reasoning can substantially improve decision quality, raising the question of whether its benefits can be retained without the cost of generating it.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We investigate this question with \textbf{GLiDE}, a family of decision models spanning 0.4B to 27B parameters. Building on Qwen hybrid language models, GLiDE enables bidirectional interactions between the context, quest...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26504v1" target="_blank" rel="noopener">Grid Cells as Spectral Successor Features: A Reusable Basis for Continual Reinforcement Learning ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:54 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Continual reinforcement learning requires agents to adapt when the task changes while reusing what they know about the environment.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Successor features separate dynamics from task-specific reward, but their effectiveness depends on the choice of base features.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Taking the identification of entorhinal grid cells with eigenvectors of the successor representation as a design principle, we build this basis from eigenvectors of the transition matrix of a fixed reference policy. Wit...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26492v1" target="_blank" rel="noopener">Multimodal Error Detection in Chest X-ray Reports: A Large Language Model Reading Image Evidence ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:46 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Rad-Linter checks chest X-ray reports against image-derived evidence to flag potential errors for review.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>A pretrained image classifier supplies scores for nine pathologies, and a 1.5B-parameter language model, fine-tuned with LoRA on 1,816 examples, checks their consistency with the report.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We compare it with a keyword-and-negation rule baseline given the same reports and scores. Evaluation uses controlled report-score pairings from OpenI, with consistency labels derived from automatic report labels and sc...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26491v1" target="_blank" rel="noopener">FLUID: Flexible, Evidence-Grounded Situated Task Guidance ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Real-time task guidance is inherently flexible: when an agent guides a user through a task, multiple responses and timings can be appropriate, and sometimes the best action is to remain silent.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing benchmarks often miss this flexibility by treating synthesized dialogues as fixed targets for what to say and when to say it.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce FLUID (Flexible, Evidence-Grounded Situated Task Guidance), a unified framework for modeling, evaluating, and enabling flexible interaction in multimodal task guidance. Using naturally occurring human-human...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26475v1" target="_blank" rel="noopener">A new algorithmic approach for finding flat minima: critically damped Polyak stepsizes ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:35 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We present a new adaptive stepsize rule that biases gradient descent toward flatter minima in both theory and practice, and establish the first uniform-in-time guarantees for both sharpness and loss reduction for a broa...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Our critically damped Polyak (CDP) stepsizes multiply the classical Polyak rule by $4$ and a mild damping factor.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The factor $4$ is critical in that it produces equioscillations around the manifold of minimizers $\mathcal{M}$ to leading order. Damping provably drives convergence to $\mathcal{M}$. CDP thus operates at the edge of st...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26464v1" target="_blank" rel="noopener">Monte Carlo Pass Search for Setpieces ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:26 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Set pieces produce about a third of non-penalty expected goals (xG), yet they are usually evaluated by what happened next.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present Monte Carlo Pass Search (MCPS) for set pieces, which treats a corner or a lofted free kick as a distribution over plausible executions and plausible futures instead of a single realised event.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>From the pre-kick state, MCPS proposes counterfactual deliveries and counterfactual set-ups (where the attackers stand at the kick), plays each out many times in a world model (3D ball physics, a generative model of all...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26463v1" target="_blank" rel="noopener">Neural Conditional Gaussian Model: Efficient Data Assimilation with Sequential Uncertainty Quantification for Nonlinear Dynamics ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:25 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Data assimilation (DA) in partially observed nonlinear systems requires repeated estimation of both hidden states and their uncertainty.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Conventional nonlinear filtering can be computationally expensive and often relies on an explicit dynamical model.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this paper, we develop the Neural Conditional Gaussian Model (Neural CGM), a data-driven dynamical model that maps unobserved physical states into a learned latent space, where the dynamics of the latent states follo...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26459v1" target="_blank" rel="noopener">Bayesian optimization on amortized search space ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:22 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>In real-world black-box optimization problems, a mechanistic simulator is often available that approximately predicts the behavior of the system as a function of the parameters being optimized.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Here, we show how an amortized inverse map of such a simulator can be used in Bayesian optimization to restrict the search space while using a Gaussian process kernel that is aware of the original problem geometry.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>This allows for efficiently leveraging the low intrinsic dimensionality of the optimization problem. We characterize its approximation bias and information gain, and derive an intrinsic-dimension-dependent regret rate u...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26450v1" target="_blank" rel="noopener">A CPU Inside an LLM: Zero-Gradient Compilation of Exact Circuits into Pretrained Weights ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:18 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Pretrained language models (LMs) remain unreliable on exact multi-digit arithmetic without gradient fine-tuning or external tool interpreters.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce closed-form, zero-gradient circuit-grafting primitives that compile deterministic computation directly into pretrained LM weights using zero training examples and zero runtime hooks, while bounding per-laye...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Our construction combines three analytical mechanisms: (1) two-layer Mellin-GLU quadrature over bias-free SwiGLU/GeGLU layers, turning unknown per-token RMSNorm scaling into translation along a log-spaced gate grid ($&gt;2...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26447v1" target="_blank" rel="noopener">Scaling classical hardware for accurate real-time quantum error correction ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:16 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Fault-tolerant quantum computation requires a classical decoder fast enough to process syndrome measurements at the rate at which they are generated, and to return its decisions with low latency.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This is most demanding for superconducting processors, whose fast syndrome cycles force a trade-off between decoding speed and accuracy.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Decoders fast enough to keep up sacrifice accuracy, which must be compensated for with larger codes and thus additional physical qubits. Here we introduce Rapids, a streaming neural decoder that is both fast and accurat...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26444v1" target="_blank" rel="noopener">Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:15 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timel...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Yet existing benchmarks either evaluate reasoning and execution within the same tasks or assess them separately without their composition, so they reveal little about whether a failure comes from reasoning, execution, o...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce Mind2Act World, a diagnostic benchmark of 30 simulated manipulation tasks from five real-world application domains. Each task has three difficulty levels and two scene settings (Clean and Random), yielding...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26441v1" target="_blank" rel="noopener">Should Belgians Install an Advanced Energy Management System in Their Electrified Dwelling ? ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:14 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>As dwellings electrify and more complex electricity pricing spreads in Belgium, the question arises: What are the potential benefits of installing an advanced energy management systems in an electrified Belgian dwelling...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>To answer this question, we simulate 500 representative Belgian dwellings in which fossil systems are replaced by controllable electric technologies: space heating via air-to-air heat pumps, domestic hot water via elect...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Photovoltaic systems are assigned according to current adoption rates. We evaluate two advanced energy management systems (EMS): model predictive control (MPC) and TreeC, a machine learning method using decision trees t...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26440v1" target="_blank" rel="noopener">Learning to Defer under Expert Drift ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:13 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The learning to defer (L2D) framework enables safety in machine learning and AI systems by allocating difficult or critical decisions to a human expert.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, most prior work on L2D assumes fixed expert reliability, overlooking temporal fluctuations in human performance due to factors such as fatigue and cognitive biases.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Humans commonly exhibit such substantial, systematic performance shifts across a wide range of domains, from high-stakes settings such as radiology, aviation, and judicial decision-making, to everyday tasks such as crow...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26437v1" target="_blank" rel="noopener">Asuka-FM: A System-Architectural Co-Design Framework for Efficient Text-to-Image Pretraining on Consumer Hardware ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:12 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Frontier text-to-image (T2I) foundation models predominantly rely on multi-billion parameter Diffusion Transformers (DiTs) pretrained across massive compute clusters, creating an accessibility barrier for academic labor...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>When training DiTs from scratch on single consumer GPUs (e.g., an NVIDIA RTX 4090 with 24\,GB VRAM), practitioners encounter three primary bottlenecks: quadratic attention sequence costs, Just-In-Time (JIT) compilation...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this work, we introduce \textbf{Asuka-FM}, an end-to-end system and architectural framework demonstrating that competitive dual-stream DiTs ($\sim$206M parameters) can be pretrained from scratch on a single consumer...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26427v1" target="_blank" rel="noopener">MemFolder: Structure-Guided Memory Folding for Efficient Agent Memory Management ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:05 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Long-term agents accumulate large external memory stores as interactions unfold, increasing the costs of storage, retrieval, and response generation.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Efficiency is constrained by two coupled factors: a growing record count increases retrieval overhead, while longer retrieved contexts increase prefill computation and decoding-time attention costs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Existing methods prune or consolidate records, but pruning can discard useful evidence, whereas consolidation may produce fewer yet longer retrieval units. We introduce MemFolder, a structure-guided memory folding frame...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26426v1" target="_blank" rel="noopener">Exact Bayesian layers via characteristic functions ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:04 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Bayesian neural networks provide principled uncertainty estimates, but training them with Monte Carlo sampling can be expensive.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Sampling-free variational inference algorithms make training Bayesian neural networks feasible, but existing approaches assume a Gaussian output distribution, which can be inaccurate in applied problems.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Here, we introduce CF-Prop, an uncertainty propagation method that uses characteristic functions to compute the exact output distribution of a Bayesian ReLU layer, without any sampling, even in non-Gaussian settings. Be...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26423v1" target="_blank" rel="noopener">Seer: Guiding Small Deep-Research Agents with Shared Decision Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:03 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Deep-research agents repeatedly decide what to search, read, and verify, often using large cloud-hosted language models for action proposal.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, privacy and local control motivate running agents on users&#x27; devices, where limited memory and compute favor smaller models and complicate on-device training.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Yet inference-time guidance faces three obstacles: exploring alternatives through real execution adds tool calls, prompted self-evaluation is bounded by the agent&#x27;s judgment, and model-specific guidance risks repeated a...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26422v1" target="_blank" rel="noopener">Reasoning-Trace Analysis Using Large Language Models for Interpretable Q-Matrix Construction ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:03 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models (LLMs) can generate Q-matrices for diagnostic classification models that approximate expert specifications, but evaluations have focused on the final matrices, leaving the basis of individual item-...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This opacity limits the responsible use of AI in measurement.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We propose Reasoning-Trace Analysis (RTA), a framework in which an LLM generates attribute-labeled reasoning steps through chain-of-thought (CoT) prompting and these steps are analyzed to reconstruct, compare, and inspe...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26420v1" target="_blank" rel="noopener">Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:03 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A central goal of humanoid robotics is for robots to perform the everyday work people do in homes and workplaces.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing egocentric video datasets cover many of these activities but provide little synchronized whole-body motion data for learning loco-manipulation at scale.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We build Awaken-Human, which pairs approximately 50,000 hours of egocentric stereo video with synchronized whole-body human motion and covers more than 100 skills. Building on this, we also introduce Awaken-HI (Humanoid...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26419v1" target="_blank" rel="noopener">FEA solver integration of a composite World Model with a Spiking Neural Network memory Block for computationally efficient modelling of def... ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:02 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Each fibre-reinforced composite structure has a unique material architecture.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The manufacturing methods used and the presence of defects lead to local variations which require material-scale models that can resolve the response in real time at every location in the structure.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Concurrent multi-scale schemes provide this capability, but at a prohibitive computational cost for large structures as the number of integration points and time increments scales with size. Surrogates have been studied...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26414v1" target="_blank" rel="noopener">ZeroVLN: Learning to Navigate without Supervised Fine-Tuning of the VLM Brain ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:01 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Representative vision-language navigation (VLN) methods typically couple a vision-language model (VLM) brain with a learnable action head and fine-tune the VLM brain on navigation-domain data to predict geometric goals.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, such adaptation can substantially alter base VLM weights and degrade general visual capabilities.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce ZeroVLN, a slow-fast navigation framework that achieves effective navigation with zero navigation-domain SFT of the VLM brain. Rather than teaching the brain to predict geometric goals, we equip it with a s...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26413v1" target="_blank" rel="noopener">Sequential Anytime Valid Tests for Efficient Inference-Time Alignment ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 17:00 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Inference-time alignment methods, such as Best-of-N (BoN), improve language model outputs by generating multiple candidates per prompt and selecting among them using a reward model.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Much of this cost is wasted: a fixed budget is applied to every prompt, although the computation required by prompts varies widely.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Adaptive methods halt once sampled answers appear settled, but their thresholds are tuned heuristics with no statistical control over early-stopping errors. We instead seek an anytime-valid stopping rule that takes an e...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26412v1" target="_blank" rel="noopener">How to Effectively Manage the Energy in Residential Systems: Development and Comparison of Methods ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The transition from fossil fuels presents significant challenges in energy management.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>To ensure a sustainable energy future, it is crucial to reduce energy consumption when possible and to synchronize electricity consumption and storage with the production from sources with low greenhouse gas emissions.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>This thesis explores a variety of energy management methods used to manage batteries, heat pumps, and other energy-related systems. The thesis presents three simulation cases alongside one real-world experiment to compa...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26410v1" target="_blank" rel="noopener">Statistical Inference with Ill-Conditioned Random Weight Neural Network Sieves ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Random weight neural networks (RWNNs) are shallow networks whose hidden-layer parameters are randomly generated and then kept fixed, while only the output coefficients are estimated.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Conditional on the sampled parameters, RWNN regression is a linear sieve problem with random approximation space.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We show that such random sieves cannot remain uniformly well-conditioned as their dimension grows. For parametrized feature families satisfying polynomial covering and Lipschitz conditions, the eigenvalues of the popula...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26407v1" target="_blank" rel="noopener">Flow Matching from Non-Gaussian Sources: A Theory of Efficient Sampling ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:54 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Flow matching is a versatile framework for generative modeling that transports a source distribution to a target data distribution.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>A key advantage is its flexibility in the choice of source distribution, such as heavy-tailed and multimodal sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Yet finite-step sampling guarantees for non-Gaussian sources remain limited. We establish a nonasymptotic convergence theory for Euler discretization of flow matching with linear interpolation. Suppose the source distri...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26398v1" target="_blank" rel="noopener">Democratizing Cross-Project Knowledge for Transforming Water Governance and Climate Resilience: an Agentic AI Ecosystem ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:49 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>EU-funded projects produce extensive evidence in the form of deliverables, reports, and case studies.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, this knowledge is typically scattered across projects and document structures, making it difficult to locate relevant, contextual information when making decisions.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>This paper introduces an Agentic AI Ecosystem that consolidates heterogeneous project documentation into a domain-aware knowledge base and provides adaptive access through an agentic Retrieval-Augmented Generation pipel...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26391v1" target="_blank" rel="noopener">Simulation-pretrained autoencoders versus PCA for compressing multimode fibre transmission matrices ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Multimode optical fibres can image through a thin, flexible probe once their transmission matrix (TM) has been measured, but a TM is large and must be re-measured whenever the fibre moves.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>A compact model of feasible TMs would make storing and re-estimating them cheaper, so we ask how compactly TMs can be represented, and from how few measured TMs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Here we benchmark a permutation-equivariant autoencoder, pretrained on simulated fibres and adapted to measured TMs, against principal component analysis (PCA). At 62x compression, adapting the pretrained autoencoder wi...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26363v1" target="_blank" rel="noopener">HiSA: Sparsifying the Hidden Dimension of RoPE Attention in LLMs ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:31 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Attention in large language models (LLMs) scores every query against every key with a full dot product.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We investigate whether this dot product must be computed completely for attention to be effective.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We propose Hidden Sparse Attention (HiSA), which keeps the query and key projections intact but only computes a partial dot product, following a static, parameter-free rule set by the token positions: attention becomes...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26358v1" target="_blank" rel="noopener">Beam Model Technical Report ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Beam is a sparse Mixture-of-Experts (MoE) model with 501.3B total parameters and 23.4B active parameters, specifically built and optimized for coding, reasoning, and agentic workloads.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Beam delivers frontier level reasoning, while requiring 3-4x less inference compute than many models of its class.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Pretrained on 23.8T diverse, curated, high-quality tokens, Beam features a 1M-token context window achieved through a novel two-stage midtraining phase, built on verifiable, correctness-anchored data. Post-training leve...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26336v1" target="_blank" rel="noopener">One Framework to Diagnose Them All: A Stratified Benchmark for Bengali LLM Hallucination ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:15 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Hallucination research in low-resource languages fragments easily: each newly named failure mode prompts its own dataset, spending scarce annotators on incomparable resources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We argue for consolidation and test it at community scale.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Alikbachan is a Bengali hallucination-detection benchmark stratified along three crossed axes: a human-validated cultural-distance band, six task types, and a five-family, 32-mode hallucination taxonomy. It comprises a...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26317v1" target="_blank" rel="noopener">Language-Oriented Semantic Modeling for Target Language Extraction ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 16:04 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Target Language Extraction (TLE) aims to isolate speech in a target language from multilingual mixtures.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing approaches primarily rely on acoustic modeling with language identity labels, which provide only coarse categorical guidance.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this work, we propose a language-oriented semantic modeling framework that augments acoustic extraction with language-specific semantic representations. A pre-trained speech semantic model is adapted via language-awa...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26294v1" target="_blank" rel="noopener">BADAS-3.0: Real-Time Driving Perception and Planning from One Camera ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:49 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We ask how far a driving model can get with one camera and real-time latency.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>BADAS-3.0 is a 1B-parameter video encoder with four small heads.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>From two seconds of one forward camera, it predicts the current speed, the metric path just driven, a collision-risk score and six candidate futures over 6.4 seconds, in under 50 ms. Given the car&#x27;s current speed, BADAS...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26286v1" target="_blank" rel="noopener">Twice-Told Critiques: Claim-Level Homogenization of Peer Review in the LLM Era ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:45 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Peer review relies on several readers finding different problems.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We measure critique overlap in conference and journal reviews.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>At ICLR, measured overlap rose from 12.0% in 2026 to 21.3% in 2027, in reviews from the same stage of the review process, with year-on-year rises at NeurIPS, ICML and the F1000 and PLOS journals. A third ICLR review of...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26282v1" target="_blank" rel="noopener">What If Chain-of-Thought Is Not Enough? ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:43 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Reasoning capabilities in large language models have evolved from prompting-based methods to internalized model behaviors.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In this paper, we investigate whether the internal thinking model of an LLM can be deliberately changed and whether such a change is beneficial.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Instead of relying on Chain-of-Thought, we train models to follow Question--Option--Criteria (QOC), a structured decision process that decomposes a task into explicit questions, competing options, and evaluation criteri...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26275v1" target="_blank" rel="noopener">dLoop: Looped Diffusion Language Models via Recurrent Latent Refinement ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:40 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Diffusion language models (DLMs) support parallel generation, yet they often require many denoising steps because only a fraction of token predictions are sufficiently reliable to be committed at each step.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing acceleration methods primarily optimize confidence learning or commitment policies.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, these approaches operate on the outputs of a single denoising forward pass, in which information from the prompt, previously committed tokens, and uncommitted positions may not yet be fully integrated. Conseque...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26255v1" target="_blank" rel="noopener">STAGE: Spatio-Temporal Augmented Graph Expansion for Weakly Supervised Cross-Tweet Event Causality Discovery ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Causal relations in disaster-related social media of- ten span independent posts, making cross-tweet causal discovery difficult to supervise and model at scale.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We propose STAGE, a framework that separates scalable cross-tweet weak-supervision construction from spatio-temporal relational learning over event occurrences.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Starting from local causal seeds, STAGE retrieves semantically related event occurrences across tweets and uses a causal scorer to construct weakly labeled cross-tweet pairs. These pairs supervise a multi-head Graph Att...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26248v1" target="_blank" rel="noopener">TwinLab-Bench: Evaluating AI Scientists in Agentic Twins of Real Labs ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 15:25 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI agents are increasingly expected to act as AI scientists, which requires three increasingly open abilities: carrying out a given computational workflow correctly, choosing the next measurements from a given design sp...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing benchmarks mainly evaluate the first two abilities, in a terminal or in a closed loop that selects from predefined candidates.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Evaluating the third ability requires reliably executing an experiment that an agent designs, with readings grounded in a real laboratory. We introduce TwinLab-Bench, which evaluates AI scientists on self-designed exper...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26216v1" target="_blank" rel="noopener">Frontier models need only one text to unmask its human or AI author ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 14:56 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Given a single text and a simple zero-shot prompt (no web access, tools, candidate lists, or writing samples), frontier models can answer &quot;who wrote this?&quot; at three increasingly specific levels: (1) whether an AI or hum...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The latest models (Claude Fable 5.2, GPT-6.1 Sol, Gemini 4 Carbon) match trained detectors like Pangram while also explaining their predictions in natural language, and Opus 5.5 names the correct lab for 98% of texts ge...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Most strikingly, Fable 5.2 correctly names the author of 39% of public peer reviews published in Oct-Nov 2026 (78% on a subset of reviews from Nature), and identifies the username behind 69% of comments from active Redd...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26199v1" target="_blank" rel="noopener">Learning to Think with Images Faithfully via Adaptive Data Selection ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 14:43 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Thinking with images (TwI) empowers vision-language models (VLMs) to overcome perceptual bottlenecks by actively cropping and zooming into fine-grained visual details, promising both higher accuracy and interpretable, r...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, our analysis shows that the improved accuracy of TwI models does not guarantee faithful tool use; they frequently invoke tools without actually relying on the zoomed region, undermining the reliability of tool-...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We trace this unfaithful behaviour to the training data: when questions are answerable without zooming, the model can answer correctly while ignoring the returned evidence, and this problem is exacerbated during trainin...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/Dimoncelli/wiretuple" target="_blank" rel="noopener">Show HN: Wiretuple – Cut LLM structured-output tokens with positional tuples ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 14:33 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Examines LLM inference economics, token consumption patterns, and operational expenses.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Evaluates context compaction, audit findings, and prompt optimizations to curb spiraling API costs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Essential for teams scaling generative AI applications under practical production budgets.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26145v1" target="_blank" rel="noopener">Can World Models Predict Rice Growth? Toward Agricultural World Models ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 14:02 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>World models can imagine how a physical scene evolves over the next few seconds, but growers need to know how a crop will develop over weeks to months: will this rice plant have headed a month from now, and how will it...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce agricultural world modeling, the task of predicting how the same plant will look at a requested horizon of days to months, from one photo of it, its cultivar, and its camera view.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In preliminary analysis, even state-of-the-art image generators get this wrong: they often grow the plant too little or give it the color and form of the wrong growth stage. We argue that they do not work out the plant&#x27;...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26084v1" target="_blank" rel="noopener">RL Can Only Reinforce What It Sees Succeed ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 13:24 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When a familiar rule stops working, an agent has to weigh what pre-training taught it against what it now observes.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We ask how outcome-reward reinforcement learning (RL) changes this balance, in a puzzle world where both sides are known: small language models trained from scratch on games played by a Bayesian player, so that the prio...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Base models hedge as their corpus did, and RL turns that hedging into decisions, in whichever direction the reward favours. But RL can only reinforce what it sees succeed. When the right action is rare, each run either...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26077v1" target="_blank" rel="noopener">Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 13:17 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>LLMs are increasingly used as automated evaluators to reduce the cost and time required for human annotation.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, the role of scoring-scheme design in the reliability of LLM-as-a-Judge evaluation remains underexplored.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To address this problem, we introduce numerical scoring topology, which characterizes the structural design of a scoring scheme in terms of its scale width, granularity, offset, symmetry, and boundary placement. Buildin...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26073v1" target="_blank" rel="noopener">AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 13:15 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models (LLMs) are increasingly used as judges and graders to replace human annotators, raising the question of when such replacement is statistically justified.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>To support such decisions, the Alternative Annotator Test (Alt-Test) was introduced for dense settings where all items are annotated by the same annotators.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, in many large-scale annotation settings, items are annotated by different subsets of annotators. We therefore propose the Alternative Annotator Test with Resampled Annotations (AltRA-Test), a statistical test t...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26069v1" target="_blank" rel="noopener">SheetAlign: Grounded Interaction and Stage-Isolated Learning for Spreadsheet Agents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 13:13 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Spreadsheets are widely used for data analysis and supporting decision-making.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Automating spreadsheet analysis while protecting sensitive data and controlling deployment costs motivates locally deployed open-weight large language models (LLMs).</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Meanwhile, complex spreadsheet tasks require both task reasoning and workbook understanding, while predefined operation interfaces impose additional tool-selection and invocation demands. We introduce SheetAlign, a spre...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26059v1" target="_blank" rel="noopener">Complete-SVD: A Functional Norm Approach to Low-Rank LLM Compression ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 13:04 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Post-training low-rank compression of neural networks must not only approximate the original weights but also preserve the model&#x27;s input-output behavior.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Recent output-aware methods measure the compression error beyond the compressed layer, at the model output, weighting logit changes by the observed next token or by the model&#x27;s predicted probabilities.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We propose Complete-SVD, a method for large language models that minimizes the $L_2$ distance between the logits of the original and compressed models, weighting all logit changes equally. Linearizing the network around...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://seldon-ai.com/blog/your-llm-call-is-doing-more-than-you-think" target="_blank" rel="noopener">LLM call is doing more than you think ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">seldon-ai.com</span>
+        <span class="item-date">Nov 19, 2026 • 12:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>LLM call is doing more than you think represents a notable development in ai and llms cataloged this week.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via seldon-ai.com as part of active developments across the AI landscape.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26009v1" target="_blank" rel="noopener">Evaluating safeguarding in multi-turn conversations with AI assistants ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 12:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Conversational AI assistants are now used for personal and emotional support.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Developers report improvements in how new models respond to sensitive conversations, yet users and civil society continue to raise concerns about their behaviour in real-world, repeated interactions that safety evaluati...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Often, evaluations present signs of distress clearly and in a single message, even though people may reveal their struggles gradually in otherwise ordinary conversations. We worked with three community mental health sup...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.26000v1" target="_blank" rel="noopener">Xing-Audio-NVVASR: Scaling and Refining Supervision for Joint Recognition of Speech and Non-Verbal Vocalizations ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 12:21 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Joint recognition of speech and non-verbal vocalizations (NVVs) is hindered by scarce event-rich training data and inaccurate or missing event labels.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present Xing-Audio-NVVASR, an end-to-end recognizer trained through progressive data mining and iterative supervision refinement.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Guided by unified acoustic criteria, two heterogeneous models cross-audit annotations, flagging disagreements for teacher reannotation. To uncover shared omissions that model agreement may conceal, complementary breath...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.25989v1" target="_blank" rel="noopener">Policy Improvement-Guided Replay for Continual Reinforcement Learning ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 19, 2026 • 12:12 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Continual reinforcement learning (CRL) requires models to acquire new capabilities while retaining performance on previous tasks.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>A stability-oriented perspective common in conventional continual learning emphasizes knowledge preservation and interference mitigation.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Complementing this perspective, we revisit CRL for vision-language models through policy improvement, a fundamental principle of RL, to preserve acquired performance gains. Using the performance difference lemma, we cha...</span></div>
       </div>
     </div>
     <div class="item-card">
@@ -472,1209 +1731,19 @@ In parallel, the conversation around AI’s societal and economic footprint shar
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>- **Model Runner V1 is gone.** Model Runner V2 is now the only GPU runner. - **Big speedups** on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster long-prompt...</span></div>
       </div>
     </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://arxiv.org/abs/2611.12304" target="_blank" rel="noopener">Evolving Infra: Agent-Adaptive LLM Serving at Scale ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arxiv.org</span>
-        <span class="item-date">Nov 16, 2026 • 19:43 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21608v1" target="_blank" rel="noopener">Latent Lattice Language Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:59 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Language models typically increase per-token computation through deeper or looped layers and latent reasoning steps, while richer residual connections improve information flow across layers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We instead increase computational capacity: the number of active computational states a model maintains.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce the Lattice of Latents, a set of per-layer horizontal latent streams that run recurrently along time, alongside the vertical residual stream that flows through depth. Like hyper-connections, mHC, and attent...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21605v1" target="_blank" rel="noopener">ViRA: Toward Ultra-High-Resolution Visual Agents via Cross-Input Relative Policy Optimization ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:59 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Visual agents answer questions about ultra-high-resolution photos by zooming into the relevant regions.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, existing agents often answer from common sense instead of reading the evidence.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reinforcement learning (RL) on the final answer cannot correct this, because a guess earns the same reward as reading. We propose Cross-Input Relative Policy Optimization (CrossRPO), which trains agents on contrast sets...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21602v1" target="_blank" rel="noopener">Quantifying the added value of human forecaster discussions for tropical cyclone intensity prediction ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The National Hurricane Center routinely releases Tropical Cyclone Discussions that offer insights into its tropical cyclone forecasts.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This study examines the added value of these discussions for intensity forecasting beyond a set of numerical predictors.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>For 637 Atlantic and eastern North Pacific tropical cyclones from the 2002-2023 hurricane seasons, we analyze the discussion text and its combination with 13 hurricane environmental predictors from SHIPS and ERA5 10-met...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21600v1" target="_blank" rel="noopener">How VLMs Plan What&#x27;s Next ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When a vision-language model describes an image, it names one object at a time and it rarely repeats itself, yet how the model plans this order is far from obvious.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We characterize the mechanism a VLM uses to decide where to look before it looks.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The mechanism has four main parts. First, binding heads match the relevant text tokens against the image and resolve them into pointers to the matched image region. Second, the same binding heads bind each written answe...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21599v1" target="_blank" rel="noopener">Hyperlyve: Parallelized Enumeration and Exact Lyapunov Stability Certification for Deep ReLU Networks ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We introduce Hyperlyve (Hyperplane Partitioned Lyapunov Verification and Enumeration), a framework for proving the asymptotic stability of nonlinear dynamical systems, including those with neural network controllers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Hyperlyve learns and formally certifies continuous piecewise-affine (CPA) neural Lyapunov functions within a counterexample-guided inductive synthesis (CEGIS) loop.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Hyperlyve&#x27;s key innovation is a parallel algorithm that enumerates the hyperplane arrangement formed by the ReLU activations of deep networks and certifies that Lyapunov conditions hold within each polyhedral region. We...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21598v1" target="_blank" rel="noopener">Mitigating Catastrophic Forgetting with Physics-Indexed Specialist Memory: the Evolutionary Neuroplastic Agent ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Continual reinforcement learning requires adaptation to changing conditions while preserving performance under previously encountered dynamics.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>It was investigated whether specialists generated by evolutionary search can provide a reusable memory when combined with environment detection and failure-driven search.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The Evolutionary Neuroplastic Agent (ENA) evolves small neural networks without gradients, archives selected policies by detected dynamic regime, and retrieves them through Bayesian policy reuse. The architecture was ev...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21597v1" target="_blank" rel="noopener">Optimal Autoregressive Chain-of-Thought Learning via Bagging ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We study how to learn an autoregressive next-token generator $f\colonΣ^\star\toΣ$ from a class $\mathcal{F}$, given chain-of-thought (CoT) demonstrations of length $T$ generated by $f$.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present a simple algorithm based on bagging, which outputs a majority vote of generators that are trained to be CoT-consistent on bootstrap samples of the training data.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>For binary token sets, it achieves the optimal sample complexity of $O((d_{\mathrm{VC}}+\log(1/δ))/ε)$, independent of the CoT length $T$, where $d_{\mathrm{VC}}$ is the VC dimension of $\mathcal{F}$. For finite token s...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21596v1" target="_blank" rel="noopener">SADL: On the Demand-Supply Geometry of Representation Collapse ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:58 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>In Joint-Embedding Predictive Architectures (JEPAs), a well-constrained projector output does not by itself prevent representation collapse.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We find that, from initialization, the encoder representation is dominated by a component shared by different inputs.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A batch-normalized projector removes this component, so regularization after the projector cannot correct it, and the differences between representations shrink until they collapse. We propose SADL (Supply And Demand Lo...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21586v1" target="_blank" rel="noopener">Beyond Job Titles: Interpreting Early-Career Job Advertisements with Sparse Autoencoders and Semantic Clustering ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:54 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Job titles and job descriptions alone provide limited insight into how technical roles differ in a changing job market.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>To assess how such roles differ in their work and industry applications, we design and compare two methods based on deep learning and transformer representations using 36,081 early-career job postings collected from Lin...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We first apply PERC, short for Preprocessing (P), Embedding (E), Dimensionality Reduction (R) and Clustering (C). We employ GPT-6 Luna to classify job description passages into Team context, Role task and Qualifications...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21584v1" target="_blank" rel="noopener">CertiSum: Bitwise-Identical MXFP4 Training Across Platforms and Parallelism Layouts ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:54 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Training with MXFP4, a 4-bit microscaling format, is non-deterministic: identical inputs can produce different results across parallelism layouts and GPU vendors.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>These differences complicate debugging and training audits and can cause training and inference engines to disagree.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We present CertiSum to make MXFP4 training bitwise invariant across runs, parallelism layouts, and GPU vendors. Its key insight is that native FP32 accumulation of MXFP4 products is often already exact for every summati...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21579v1" target="_blank" rel="noopener">ScenarioForge: Resource-Grounded Generation and Execution Validation of Cyber Exercises ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:49 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Cyber-range and capture-the-flag scenario construction remains labor-intensive because authors must coordinate infrastructure, vulnerable services, attack paths, artifacts, and success conditions.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>LLMs can propose detailed exercises, but plausible descriptions do not guarantee deployable software or verifiable objectives.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We present ScenarioForge, which turns high-level requirements into resource-grounded topologies, services, traffic, segmentation, and challenge chains, then instantiates and validates them in the Common Open Research Em...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21577v1" target="_blank" rel="noopener">When Tool Names Are Not Identities: Measuring Provider Misbinding in MCP-Based AI Agents ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:49 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language model (LLM) applications increasingly act as agents that select and invoke external tools.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The Model Context Protocol (MCP) standardizes this interaction by allowing clients to compose tools advertised by multiple servers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, tool metadata used for discovery and selection is not, by itself, necessarily bound to a verified provider identity. This paper studies this gap as tool-provider misbinding: a failure in which a request intende...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21571v1" target="_blank" rel="noopener">DynSurvX: Time-Resolved Explanations for Dynamic Survival Predictions ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:43 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Recent survival models integrating longitudinal data achieve strong predictive performance, but their predictions are often difficult to interpret, limiting their clinical use.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We propose DynSurvX, a model-agnostic explainability framework for dynamic survival prediction with mixed static and longitudinal covariates.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Based on Shapley values, DynSurvX introduces a hierarchical two-phase strategy that first identifies influential longitudinal features and then adaptively refines their temporal importance, enabling fine-grained explana...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21565v1" target="_blank" rel="noopener">When Do Histology Foundation Models Need Geometric Test-Time Augmentation? ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:41 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Test-time augmentation (TTA) aggregates model predictions across multiple transformed views of an input during inference.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Because histology images lack a canonical orientation, $D_4$ TTA---pooling across the 8 rotations and reflections of a square---is a standard default in computational pathology.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, the rise of self-supervised histology foundation models (FMs) with inherent rotational invariance calls its continued utility into question. We benchmark 9 histology FMs and 6 general-purpose models across four...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21562v1" target="_blank" rel="noopener">Severe but Harmless: Stress-Testing Shift Severity for Frozen Time-Series Forecasters ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:40 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Zero-shot time-series foundation models (TSFMs) have become attractive alternatives to task-specific models because they handle diverse downstream tasks, including anomaly detection and forecasting, without per-series t...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, time-series data undergo distribution shifts, and the dissimilarity between two regimes is commonly scored with statistical measures such as Wasserstein-1, where a higher score is read as a more severe shift.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In systematic experiments using three established severity measures on nine regime shifts from three standard traffic datasets, we show that these measures do not reliably predict degradation for instance-normalized TSF...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21554v1" target="_blank" rel="noopener">Reading or Remembering? Measuring Temporal Contamination in Language Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:34 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Language models are now used to read central-bank text for economic forecasting, but most were trained on text written after the documents they read.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>A model reading a 2021 FOMC statement may already know that inflation rose in 2022, so part of its apparent skill can be memory of the outcome, a temporal form of test-set contamination.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We measure this memory on FOMC statements and minutes from 2000 to 2026 by comparing modern open models with chronologically consistent models, which are trained only on text from before a fixed date. Asked about past G...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21552v1" target="_blank" rel="noopener">Benchmarking memory and nonlinear processing capacity of quantum recurrent neural networks for time series prediction ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:32 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Quantum machine learning has emerged as a promising approach to time series prediction.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>While quantum reservoir computing has been widely explored for this setting, variational quantum models tailored to sequential data remain comparatively understudied, largely because they are difficult to train.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this work, we present a rigorous benchmark of variational quantum recurrent neural networks (QRNNs) on time series prediction tasks, focusing on two key capabilities: memory and nonlinear processing. We introduce a t...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21550v1" target="_blank" rel="noopener">ONAM: Fitting Orthogonal Neural Additive Models for Post-Hoc Interpretability of Black-Box Predictions ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:31 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Modern machine learning models, such as artificial neural networks, achieve high predictive performance through increasingly complex black-box architectures, limiting their use in settings where transparency, interpreta...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Here we present the R package ONAM, which provides a novel and practical implementation of functional decomposition, a technique to facilitate the interpretability of black-box models through structured effect represent...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>ONAM implements an algorithmic framework for the post-hoc decomposition of predictions into components associated with different input features. The package is designed for usability and efficiency, including functional...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21548v1" target="_blank" rel="noopener">TRACE: Topological Representations for Anomaly detection through Contrastive Embeddings ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:31 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Intrusion detectors must recognize evolving malicious behavior even when confirmed attack labels are scarce or incomplete.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present TRACE, a topology-aware graph contrastive learning framework for label-efficient intrusion detection.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>TRACE learns from benign system-activity graphs by combining message-passing and topological representations, then assigns anomaly scores in the same projected embedding space optimized by the contrastive objective. Thi...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21545v1" target="_blank" rel="noopener">Right Reason, Wrong Advice: Evaluating Recourse in LLM Explanations of Denied Requests ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:30 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Language models increasingly write the explanations people receive when a rule system denies their request.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>If several rules deny the request independently, an explanation can name a true reason and still leave the person denied after they fix it.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We call the missing property recourse validity: changing what the explanation cites, without changing what was asked for, can flip the decision. We compute it exactly, and a hitting-set argument predicts from the policy...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21542v1" target="_blank" rel="noopener">The cost of enforcing long-run coverage: a phase transition in online conformal prediction ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:28 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Consider an online prediction setting, where at each time, we are given a new feature vector and asked to provide a prediction interval or prediction set that will likely contain the corresponding response.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In this setting, if the data points are i.i.d.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>(or more generally, exchangeable), conformal prediction provides a mechanism for building valid prediction sets around the output of any trained model, offering coverage probability $\geq 1-α$ at each time $t$. In pract...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21541v1" target="_blank" rel="noopener">SciResearch-Eval: Evaluating Scientific Judgment in Autonomous Experimental Agents ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:27 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We introduce SciResearch-Eval, an interactive benchmark of scientific judgment built on a standard laboratory problem: measuring a material&#x27;s thermal properties by heating it and fitting a heat-conduction simulator.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>An agent designs its own experiments, uses a supplied simulator that may be under-resolved or physically wrong, and reports each property with a 95% interval.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To our knowledge it is the first benchmark to combine agent-designed experiments, a deliberately flawed simulator, and proper scoring of calibrated intervals against exact ground truth. On a held-out split (93 tasks, 9...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21539v1" target="_blank" rel="noopener">Seen but Unsaid: Locating and Repairing Cross-Image Comparison in Vision-Language Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:25 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Vision-language models (VLMs) often fail to match a point or an object across two images, even when the answer can be decoded from their own hidden states.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We trace this failure from the visual tokens to the answer letter, in Qwen3-VL (2B-32B), InternVL3.5-8B, and Gemma-3-12B, on synthetic shape matching, same-instance point correspondence (HPatches), and semantic correspo...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Two failure points: exact copies are compared but not read out. An answer-position probe exceeds the calibrated output by 15 to 25 points in every family, for nameable and unnameable shapes alike, and steering along the...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21538v1" target="_blank" rel="noopener">Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:25 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Reinforcement learning from verifiable rewards inherits whatever its verifier gets wrong.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Outside mathematics and code the verifier is a proxy, a rubric, a learned judge or a hand-written checker, and its distance from the true objective is never measured, so a rising reward cannot be told apart from a hack.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We build a setting where the true reward is exactly computable at the process level: executable authorization policies over 124,416 contexts admit an oracle that lists every minimal sufficient reason for every decision....</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21535v1" target="_blank" rel="noopener">Evaluating Cultural Reasoning and Robustness in LLMs for Spanish Political Discourse ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:24 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models (LLMs) are increasingly used to interpret, generate, and mediate public-facing language, which makes their reliability especially consequential in politically sensitive settings.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Although sentiment analysis is a common task in this area, affective meaning in social media discourse is often conveyed through culturally situated and pragmatically indirect cues that are not well captured by label-ce...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this paper, we evaluate the robustness of LLMs for sentiment analysis of Spanish political discourse from social media, with emphasis on culturally situated affective interpretation. We introduce a diagnostic protoco...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21529v1" target="_blank" rel="noopener">Procedure without Judgment: What Small Language Models Learn under an Exact Verifier ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:20 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When an authorization policy blocks an agent&#x27;s tool call, the audit log should name the facts that forced the decision and nothing more.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>For an executable policy over an enumerable context space this minimal sufficient reason can be computed exactly, so an explanation is scored against ground truth rather than a proxy for it.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We use that exactness to ask what a model can learn from a verifier that has no error in it. The explainer sees one request and one decision, never the policy, and has thirty turns in which it may call the policy on alt...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21524v1" target="_blank" rel="noopener">Algorithm Distillation for Safe In-Context Reinforcement Learning ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:16 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Safe in-context reinforcement learning (Safe ICRL) asks a policy with fixed parameters to improve on an unseen constrained task from its interaction history while aiming to keep its cost within a budget.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Prior work studied Safe ICRL on five benchmarks in three families: a grid world with a hidden goal and obstacles (DarkRoom), continuous navigation where goals and hazards stay invisible until reached (PointGoal, CarGoal...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Safe Algorithm Distillation (Safe AD), trained on the learning histories of a safe RL algorithm, has shown adaptation failures in prior evaluations. For example, in the locomotion tasks its return stays below zero, and...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21520v1" target="_blank" rel="noopener">Safe Resemblance, Silent Propagation: Limits of Text-Similarity Guardrails for AI Agent Safety ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:13 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>When AI agents relay information to one another, an output can preserve an injected instruction&#x27;s effect on downstream agents even after its wording changes, yet legitimate quotation and template reuse can produce high...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We test this distinction using DonkeyRail, a public classifier combining BLEU, ROUGE-L, and METEOR features, deployed in a controlled three-agent email relay, defining a behavioral measure in which an output counts as f...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>At its default threshold the classifier misses 8 of 19 functional outputs while flagging 70 of 192 legitimate replies, with every completed quotation and template-reuse reply triggering a false alert; calibrating for lo...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21519v1" target="_blank" rel="noopener">Embedding Cosine Measures Text Length Before It Measures Homogenization ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Mean pairwise cosine similarity between transformer embeddings is a standard measure of whether online discourse is converging under generative AI.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>When the embeddings are mean-pooled outputs of an encoder never trained for sentence similarity, this measure mostly tracks text length.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In 6.06 million Reddit comments, an uncentered DeBERTa-v3 measure had suggested that only conservative discourse broke toward homogeneity after late 2022. Truncating the same comments from 10 to 150 words raises their m...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21517v1" target="_blank" rel="noopener">Lazy-MOSAIC: Accelerating Skill-Centric Manipulation Planning with Learned Skill-Effect World Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:10 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Long-horizon manipulation tasks require a robot to perform a sequence of physical interactions with its environment, typically combining several different skills.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Planning such behaviors efficiently is challenging: given a library of parameterized skills, solutions lie in a vast hybrid space of skill sequences and their parameters, and evaluating each candidate skill&#x27;s feasibilit...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>MOSAIC, a recent skill-centric approach, lets the skills guide a non-sequential search toward the regions of this space where they are likely to succeed; however, it pays the full cost of simulation for every parameteri...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21514v1" target="_blank" rel="noopener">Tensorized Automata: Algebraically Informed Representation Learning for Sequential Decision Making ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:09 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Task representations for sequential decision making should describe both an objective and progress toward it.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present an algebraically informed pipeline that uses the relational structure and language semantics of alternating finite automata (AFAs) to learn control features and compile compact execution operators.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>AND-OR message passing learns task and state vectors; selected configurations define an event-driven Boolean matrix operator. We prove that initial and successor language coverage make its carrier represent the exact re...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21509v1" target="_blank" rel="noopener">Almost Controlled: The FDR of Benjamini-Hochberg on Weighted Conformal p-Values ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:07 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Weighted conformal p-values generalize conformal inference to cases with covariate shift.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>One way to use them is to pass them to the Benjamini-Hochberg (BH) procedure, either to decide which test units to select or to detect outliers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>But weighted conformal p-values may not be positively dependent, so we want to know: does BH still control the false discovery rate (FDR) in finite samples? Based on experiments, it appears to, but we prove it doesn&#x27;t....</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21504v1" target="_blank" rel="noopener">Leverage-Enhanced Sampling Owen Method for Explainable Artificial Intelligence ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:02 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Recently, the Shapley value has been widely applied in machine learning for feature importance analysis and model explainability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The multilinear extension of games proposed by Owen (1972) expresses the Shapley value as the integral of partial derivatives along the main diagonal of the cube.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Direct evaluation of this integral requires exponential-time computation of the partial derivatives. To improve computational efficiency, we propose a sampling-based estimation strategy within Owen&#x27;s multilinear extensi...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21503v1" target="_blank" rel="noopener">Learning from Duality in Neural Network Field Theories ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:02 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We develop neural realizations of positive-level Wess-Zumino-Witten models using bosonic Wakimoto and fermionic Fourier-Berezin fields.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Level-rank duality connects the charged sectors of the fermionic construction, where explicit neural observables recover conformal block data and enable the transfer of information about unknown correlators between pair...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We also show that distinct neural presentations of the same continuum current algebra exhibit different finite-width behavior, with approximation accuracy depending on architecture, regulator, and parameter distribution...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21497v1" target="_blank" rel="noopener">The CYBER-BRIDGE project: An AI-Powered Platform for Cross-Border Cybersecurity, Compliance and Forensics in the EU ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 18:00 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Cross-border cyber attacks on European SMEs and critical-infrastructure operators expose a structural cyber-resilience gap: cybersecurity (threat sharing, detection, response), compliance (framework assessment, certific...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The EU-funded CYBER-BRIDGE project integrates the three domains under one architecture and a hash-chained evidence layer: AI-driven CTI sharing with ENISA-aligned notification, multi-framework assessments with retrieval...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A sanitised replica of the back-end image hosts a Cyber-Range for upskilling. The contribution is not the individual tools but the reconciliation mechanism that lets one incident produce, from a single evidence record,...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21488v1" target="_blank" rel="noopener">Detection-Efficient Watermarking for Vision--Language Agents via Risk-Constrained Strength Allocation ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:56 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Vision--language agents generate descriptions, decisions, and instructions that may be reused by users, downstream agents, and automated workflows, creating a need for provenance mechanisms that support content authenti...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present a risk-aware semantic watermarking framework that combines predictive uncertainty with a zero-shot multimodal relevance-risk proxy to allocate watermark strength during decoding.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A single risk penalty $λ$ exposes a continuous operating frontier, allowing deployment-time selection of a detection--quality trade-off without model retraining. At a selected operating point, mean watermark strength is...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://mnemosyneresearch.com/findings/what-gives-away-ai-writing" target="_blank" rel="noopener">What gives away LLM writing ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">mnemosyneresearch.com</span>
-        <span class="item-date">Nov 16, 2026 • 17:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>What gives away LLM writing represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via mnemosyneresearch.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21486v1" target="_blank" rel="noopener">Differentiable Exact Learning ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We introduce a framework for differentiable exact learning that couples an unbounded external environment to a state-tracking neural controller, which we train on policy-trajectory observations (PTOs): expert behavior t...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In addition to the learning framework, we introduce Differentiable Finite-State Transducers (DFSTs) which use multilinear updates, support log-parallel training, and emulate arbitrary finite-state controllers, yielding...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>From tiny training datasets, compact DFSTs achieve extreme length generalization on arithmetic and universal-simulation tasks. We replicate the success of DFSTs on RNNs and GRUs, thereby supporting a broader learning re...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21480v1" target="_blank" rel="noopener">RESILAGENT: A Three-Pillar Architecture for Cyber-Physical Resilience in Electrical Power and Energy Systems ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:51 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Electrical Power and Energy Systems face hybrid threats that combine cyber intrusions, physical sabotage and climate-driven stress, and routinely outpace today&#x27;s siloed monitoring stacks.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present RESILAGENT, a concept architecture organised around three operational pillars, Sensing &amp; Data Intelligence, Resilience Analytics &amp; Reporting, and Incident Response &amp; Recovery, mediated by a Cloud-based Orches...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The framework fuses agentic artificial intelligence and multimodal large language models for cross-modal detection, real-time digital twins for what-if simulation, and a permissioned blockchain anchor for tamper-evident...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21479v1" target="_blank" rel="noopener">LynnReal-Hand: Unlocking World Interaction with Hand Control ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:51 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Interactive video world models enable exploration through text and camera controls, yet direct object interaction requires finer control.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Hands provide a natural interface, but translating continuous hand movements into coherent visual responses remains challenging because of complex hand-object dynamics and demanding real-time computation.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To address these challenges, we introduce LynnReal-Hand, a hand-controlled video world model that unifies precise interaction modeling with efficient streaming generation. We curate 100K interaction clips spanning diver...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21478v1" target="_blank" rel="noopener">Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:50 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A useful memory need not resemble the question it helps answer.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Jetriever ranks each stored memory by Jev&#x27;s decision score for its usefulness to the current question, replacing similarity search with full-pool utility scoring.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>On InMind&#x27;s 125 indirect-query tasks, it places the gold exchange first in 84.8% of cases; matched BM25 and MiniLM controls reach 1.6% and 0.0% when indexing user turns. A 20-question comparison separates finding eviden...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21476v1" target="_blank" rel="noopener">Generative AI and the Crisis of Higher Education Assessments: Examining &#x27;AI-Proofing&#x27; Strategies for College-Level Assessments ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:50 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Higher education is confronting an academic-integrity challenge unlike any in its history.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Students can now outsource homework, take-home assignments, and online examinations to large language models (LLMs) that complete them in seconds.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Existing research on evaluating LLM performance on academic assessments has focused largely on standardized examinations, or on questions from college-level courses drawn from a single discipline. Far less is known abou...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21473v1" target="_blank" rel="noopener">Network Intrusion Detection Adaptability under Spurious Labels: A Noise-Aware Few-Shot Class-Incremental Learning Framework ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:49 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Network Intrusion Detection Systems (NIDSs) must incrementally adapt to emerging attacks, even when only a limited amount of labeled network traffic is available.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Consequently, Few-Shot Class-Incremental Learning (FSCIL)-based NIDSs have gained growing attention.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, existing FSCIL-based NIDSs are highly vulnerable to label noise in newly-observed attack classes. To address this limitation, we propose NAFN, a noise-aware FSCIL-based NIDS framework that reduces the impact of...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21471v1" target="_blank" rel="noopener">Subprocess-Constrained Markov Decision Processes ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:48 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Constrained Markov decision processes (CMDPs) typically bound expected cumulative cost from an initial state.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Such a guarantee can be insufficient when a policy must remain feasible after every history it may encounter.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce \emph{subprocess-constrained MDPs} (S-CMDPs), which require the expected discounted cost of each continuation, conditional on any reachable history, to satisfy a bound determined by the current state. This...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21469v1" target="_blank" rel="noopener">Variationally correct physics-informed operator learning for nonlinear partial differential equations ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:48 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Physics-informed operator learning trains neural operators on the residual of a parametric partial differential equation (PDE) instead of labeled solution data, but its reliability depends on a variationally correct res...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>For nonlinear equations written as first-order systems, we prove that the first-order system least-squares residual is equivalent to the error in this norm near a solution branch if the linearized residual is stable and...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We verify these conditions for monotone reaction, solution- and gradient-dependent diffusion, and compressible Neo-Hookean hyperelasticity. The stability mechanisms vary across these classes, as do the regions where the...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21467v1" target="_blank" rel="noopener">Generative Data Augmentation Without External Data: An Empirical and Theoretical Study on Deep Networks ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:47 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Generative data augmentation adds samples from generative models to a classifier&#x27;s training set.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Many influential studies use generators pre-trained on large external datasets, and so mix the value of synthetic data with knowledge transferred through pretraining.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We study the case without external data, where each generator learns only from the classifier&#x27;s own training set, and ask when and why adding generated samples to that training set raises or lowers the classifier&#x27;s test...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21465v1" target="_blank" rel="noopener">Warm Starting Neural Dynamics Models From Few Jacobian Samples ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:46 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Model-based reinforcement learning (MBRL) leverages a model of the environment, used for planning and generating samples without interacting with the real world.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Motivated by evidence that informed initialization significantly improves the efficiency of MBRL, we propose TDec-Init, an algorithm to warm-start neural dynamics models using transition Jacobians.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Using a decoupling algorithm based on the decomposition of a tensor of stacked Jacobian samples, we recover weights and flexible nonlinearities, and use them to initialize a feedforward neural network. In the low-data r...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21459v1" target="_blank" rel="noopener">Balanced Twin Weight Factorization for Efficient MLLMs ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:43 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Weight Factorization (WF) methods aim to reduce a model&#x27;s latency, memory, or both.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>These typically decompose a pretrained model into two or more factors that approximate the original model weights with fewer parameters and floating point operations (FLOPs).</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, translating fewer FLOPs into reduced latency is challenging for WF methods in practice due to overhead introduced by replacing a single large weight matrix with multiple smaller ones. To address this, we propos...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21458v1" target="_blank" rel="noopener">A Scalable Multi Task Learning Framework for Modeling Demographic Disagreements in Annotation Tasks ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:42 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Annotators from different demographic backgrounds often disagree in systematic ways due to varying lived experiences, cultural contexts, and their relationship to the content.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>When such disagreement occurs, one group&#x27;s perspective may sometimes warrant prioritization because they hold an epistemically advantaged standpoint or bear greater stake in the outcome.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>For example, when assessing toxicity of posts on social media, it may be important to prioritize a targeted group&#x27;s viewpoint. We propose a Stakeholder-Aware Joint Multi-Task Learning (SAJ-MTL) framework to jointly mode...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21457v1" target="_blank" rel="noopener">Out of Sight, Into Memory: Compact Visual Latents Retain Local Evidence in Ultra-High-Resolution Remote Sensing ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:42 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Question answering over ultra-high-resolution (UHR) remote sensing scenes poses a tension for multimodal large language models: global overviews obscure small objects and local attributes, whereas detailed crops consume...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Compressing inspected crops into short sequences of continuous visual latents offers a compact memory once crop tokens are discarded, yet diagnostic studies on natural images find that models often ignore latent content...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To isolate evidence retention from region selection, we encode high-resolution crops into latent memory tokens for frozen backbones and evaluate both their predictive utility and content dependence. Across two generatio...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21456v1" target="_blank" rel="noopener">Expertise capture in workplace AI ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:41 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI assistants are becoming part of how knowledge workers think and perform, accumulating the prompts, exemplars, memory and interaction histories that encode a worker&#x27;s professional judgment.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This infrastructure typically runs under employer or platform control.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We name the resulting process expertise capture, the absorption of worker-applied knowledge and judgment into AI resources under organizational control. We develop a framework of contribution forms, technical residences...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21449v1" target="_blank" rel="noopener">Replicating and Extending Weight-Space Programming: Frontier LLMs Compile Programs into Weights and Read Input Layers ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:35 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Researchers at MIT recently reported that GPT-6 Astra, a frontier large language model (LLM), can write the weights of small neural networks directly in a single reply, and can read the raw weights of small networks to...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In a three-day sprint, we replicated and extended these results.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Our four findings: (1) Writing weights reproduces. Astra&#x27;s networks for the game Breakout scored 514, 550 and 307 (versus MIT&#x27;s 517), and scored just as well on two modified versions of Breakout. Claude Opus 5.5 can als...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21441v1" target="_blank" rel="noopener">Learning to Reason with Predictive Gains for Generative Recommendation ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:28 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Reasoning-enhanced generative recommendation (GR) has attracted increasing attention for leveraging the reasoning capabilities of large language models (LLMs) to improve next-item prediction.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, existing methods primarily optimize reasoning through Group Relative Policy Optimization (GRPO) with rule-based rewards determined by final recommendation performance, which faces two key limitations: (i) unmea...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this paper, we propose GainReason, a simple yet effective training framework that optimizes reasoning through Predictive Gain (PG). Specifically, PG measures changes in target Semantic ID (SID) log-likelihood induced...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21439v1" target="_blank" rel="noopener">A Reinforcement Learning Method to Navigate SMEFT Operator Space ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:28 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>In particle physics, discrepancies between experimental measurements and Standard Model (SM) predictions are commonly interpreted within new theoretical models.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In this context, the Standard Model Effective Field Theory (SMEFT) provides a general framework encompassing a broad class of models.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, exploring the enormous space of possible SMEFT operators rapidly becomes a challenging combinatorial problem: many operators can contribute simultaneously to different observables, their effects are correlated,...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21432v1" target="_blank" rel="noopener">Just sort it! A note on the LP behind rank-one anti-loop edits ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:21 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Weight-space programming removes the thinking loops of a small reasoning model by a rank-one edit W&#x27; = W + u v^T of an MLP output matrix, where u is a loop direction and v is the solution of a sparse Linear Program (LP)...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We investigate whether the LP is needed.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We replace it by a sort: we take the 8 neurons whose activation has the smallest coefficient of variation, and give them equal shares of the push that the LP solution realizes. On Qwen3.5-0.8B the sorted edit scores 67....</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21423v1" target="_blank" rel="noopener">Emergent Steering Beyond Endpoint Alignment in Chemical Reaction Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:13 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Machine learning models for chemical reaction prediction are usually evaluated by endpoint accuracy, but endpoint correctness alone does not reveal how a model represents chemical transformation or why it fails.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce UniRxnAxis, a unified forward-retrosynthesis framework that models both tasks as direction-conditioned endpoint redistribution in a shared latent space.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>By aligning source states, transformed states, and encoded target endpoints, UniRxnAxis enables directional auditing of learned latent updates. This shared latent geometry allows the learned displacement (from the encod...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21422v1" target="_blank" rel="noopener">Rubric-Based AES with LLM Ensembles: Scoring of Student Responses in Critical Online Reasoning Using Ensembles of LLMs ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Grading student responses is costly and time-consuming.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Moreover, human annotators are prone to bias, fatigue, and rater drift, which further limits grading reliability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Various methods have been employed to develop automated essay scoring (AES) systems to reduce these costs and address bias-related issues. These methods range from early text-feature-based systems to current machine-lea...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21421v1" target="_blank" rel="noopener">AuXSpec: Learning to Autoformalize Program Specifications via Executable Postconditions ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:11 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Formal specifications define intended program behavior and underpin verification, but writing them in theorem provers such as Lean is slow and expertise-intensive, making specification a major bottleneck to scaling form...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Autoformalization from natural-language problems is promising, yet training specification models requires scalable feedback on whether generated specifications capture intended behavior.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Prior approaches obtain this feedback through explicit proofs or separately implemented code with formal correspondence proofs, both expensive. We introduce AuXSpec, a Lean framework that pairs declarative postcondition...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21408v1" target="_blank" rel="noopener">Do Embedding-Map Distances Guide LLM Ideation? Four Tests Against What Came Next ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:00 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A popular ideation recipe treats an embedding map of existing work as a guide: pick points far from everything and decode them into ideas.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>I test four ways such distances could guide ideation against what appeared later.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>(1) Far random directions are not text: no later item reaches a raw cosine above about 0.10 with one (after centring or whitening, 22 of 24 cells stay out of reach), and an LLM decoder shown a target&#x27;s neighbours, with...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21407v1" target="_blank" rel="noopener">Harness Leverage Across Model Size: A Ladder of Five Local Agent Harnesses from 0.75B to 4.7B ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 17:00 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A harness turns a model into a system that completes tasks: it builds the prompt, exposes tools and decides when work is done.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Harness comparisons hold the model fixed.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Model comparisons hold the harness fixed. We vary both: five shipped harnesses, 18 artifact-producing tasks, four locally deployable open-weight models from 0.75B to 4.7B and a 35.5B anchor, with one deterministic check...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21394v1" target="_blank" rel="noopener">Beyond Bilingual: Studying Quadrilingual Code-Switching with Conversational AI ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:49 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Multilingual speakers choose languages by topic and conversation partner.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Large language models (LLMs) support these languages unequally.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Research on code-switching with conversational AI has mostly examined bilingual pairs of well-resourced languages. In Curaçao and Aruba, many people use Dutch, English, Spanish, and the low-resource Creole Papiamentu/o....</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21393v1" target="_blank" rel="noopener">Train After You Measure: a Pre-Registered Learning Curve for Fine-Tuning Typed Decision Models on One User&#x27;s Labels ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:49 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Fine-tuning a small typed decision model on one user&#x27;s email labels did not clear the margin we pre-registered over a logistic regression trained on the same labels.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>In earlier work, about two hundred labels and a TF-IDF logistic regression had the highest point accuracy on this inbox, though not significantly above the best hosted model; we ask whether the same labels, given to a d...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A first registered study, on a generic 4B base with cross-validation and message type only, stayed below the baseline at every label budget (-1.8 to -7.3 points). The main study was registered before any fine-tuning run...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/chuanqisun/spaceship" target="_blank" rel="noopener">Show HN: Near-Realtime LLM Steering ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 16:47 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Show HN: Near-Realtime LLM Steering represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21384v1" target="_blank" rel="noopener">Stability-Compensated Threshold Calibration for Selection-Conditioned Risk Control in Large Language Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:45 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models often produce hallucinated answers, motivating selective prediction policies that abstain on uncertain queries.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, heuristic uncertainty thresholds alone do not provide statistical control of errors among accepted predictions.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Linear Expectation Constraints (LEC) reduce selection-conditioned error rate (SCER) calibration to a nonpositive expected linear-loss constraint, but the associated loss is non-monotonic in the acceptance threshold. We...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21376v1" target="_blank" rel="noopener">A Crowd-Audited Atlas of Implicit Bias in LLM-Powered Agents ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:36 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Prior work has shown that large language models (LLMs) express implicit biases in high-publicity, one-off decision scenarios such as hiring and intelligence assessment.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, as people increasingly employ autonomous, LLM-powered AI agents that make decisions on their behalf in doing day-to-day tasks, it is of critical importance that we understand how implicit biases, based on socio...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We used the 17 domains of daily activity in the American Time Use Survey (ATUS) to generate an atlas of 506 decision scenarios in which LLMs --- endowed with personas representing different races, gender identities, and...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://softwaredoug.com/blog/2026/11/12/agent-search-traffic" target="_blank" rel="noopener">Prefer synthetic traffic over LLM as a judge ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">softwaredoug.com</span>
-        <span class="item-date">Nov 16, 2026 • 16:34 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Prefer synthetic traffic over LLM as a judge represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via softwaredoug.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21362v1" target="_blank" rel="noopener">What You Post Is What You Symptom: Estimating Psychometric Networks from Social Media Discourse ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:33 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Symptom networks in psychopathology are estimated almost exclusively from self-report questionnaires, restricting inference to whatever symptom set a given instrument covers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce a framework for symptom-resolved network estimation directly from social media discourse and apply the framework to depression and eating disorders, with a third anorexia corpus as cross-dataset validation.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To our knowledge, we are the first to estimate symptom-resolved psychometric networks from social media text, compare them to clinical co-endorsement networks, and replicate transdiagnostic linguistic markers across 3 i...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21303v1" target="_blank" rel="noopener">Syllable- and Word-Level Evaluation of Tibetan OCR ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:03 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Optical character recognition (OCR) for Tibetan is evaluated predominantly by character error rate (CER).</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Tibetan marks syllable boundaries but does not mark word boundaries, so a word error rate requires a segmenter.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>This study evaluates nine recognizer configurations on typeset, woodblock and two handwritten script styles, alone and in combination, and reports syllable- and word-level error rates, to our knowledge the first for Tib...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21301v1" target="_blank" rel="noopener">Latent Bridge: Asking for Help Without Words ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:03 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Text-based model collaboration requires a large model to generate intermediate responses before a smaller model can use its guidance, adding large-model decoding cost to inference.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce POND (Prefill-Only, No-Decode), a method that uses a frozen large sender for prefill and a small receiver for all autoregressive decoding.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A trainable bridge maps the sender&#x27;s hidden states to additional attention keys and values, allowing the receiver to use these representations throughout generation. POND also supports periodic review, in which the send...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21300v1" target="_blank" rel="noopener">LATTE-WordSeg-Lite: Multi-Granularity Thai Word Segmentation on a CPU, with a Reproducible Benchmark ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 16:03 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models read Thai through subword tokens, without a word segmenter.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Yet Thai treebanks, speech metrics and morphological resources are built on words, often at several granularities, and word boundaries resolve ambiguities that subword tokens leave open.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>LATTE (Lattice ATTentive Encoding) reads a text at several granularities at once, through a lattice of dictionary words, but it is a large GPU model. We distil it into LATTE-WordSeg-Lite, a CPU segmenter of 1.17M parame...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21292v1" target="_blank" rel="noopener">AnachroBench: Evaluating Historical Consistency in Large Vision-Language Models ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 15:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Existing Large Vision-Language Model benchmarks primarily evaluate visual understanding in general everyday scenarios, leaving historical consistency with a specified era and country largely underexplored.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>To address this gap, we propose AnachroBench, a controlled discriminative benchmark for evaluating historical consistency in visual scenes.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>It contains 1,600 image pairs from eight countries spanning the late 19th to the early 20th century, each pairing an original historical image with an anachronistic version containing a seamlessly inserted modern object...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21291v1" target="_blank" rel="noopener">Benchmarking Large Language Models for Linguistic Annotation ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 15:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Assessing large language models for linguistic annotation requires task-specific evaluation under documented conditions.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present dhAIBench, a Python benchmarking and annotation tool with a web interface for exploring and sharing results.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>It records prompts, configurations and predictions, enabling comparisons of annotation quality, confidence calibration, repeatability and estimated cost. We demonstrate the framework and the associated methodology throu...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://www.baseten.co/blog/the-efficient-frontier-of-llm-inference/#quantization" target="_blank" rel="noopener">The efficient frontier of LLM inference ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">www.baseten.co</span>
-        <span class="item-date">Nov 15, 2026 • 23:55 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The efficient frontier of LLM inference represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via www.baseten.co as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://www.metemorris.com/posts/tokenomics/" target="_blank" rel="noopener">LLM Releases, Token Limits, and Pricing Since GPT 3.5 ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">www.metemorris.com</span>
-        <span class="item-date">Nov 15, 2026 • 21:18 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Examines LLM inference economics, token consumption patterns, and operational expenses.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Evaluates context compaction, audit findings, and prompt optimizations to curb spiraling API costs.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Essential for teams scaling generative AI applications under practical production budgets.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://think-graft.vercel.app/" target="_blank" rel="noopener">Editing one row of an LLM&#x27;s output layer to stop it overthinking ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">think-graft.vercel.app</span>
-        <span class="item-date">Nov 15, 2026 • 17:07 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Editing one row of an LLM&#x27;s output layer to stop it overthinking represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via think-graft.vercel.app as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/daptin/daptin/wiki/Walkthrough-LLM-Router" target="_blank" rel="noopener">Daptin Plus an LLM Router ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 16:39 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Daptin Plus an LLM Router represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/NixOS/nixpkgs/pull/588623" target="_blank" rel="noopener">Apfel-LLM: Drop ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 15:51 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Apfel-LLM: Drop represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via github.com as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://bryananthonio.com/blog/straight-line-predicts-how-fast-my-laptop-generates-llm-tokens/" target="_blank" rel="noopener">A Straight Line Predicts How Fast My Laptop Generates LLM Tokens ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">bryananthonio.com</span>
-        <span class="item-date">Nov 15, 2026 • 15:03 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Examines LLM inference economics, token consumption patterns, and operational expenses.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Evaluates context compaction, audit findings, and prompt optimizations to curb spiraling API costs.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Essential for teams scaling generative AI applications under practical production budgets.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/Scronkfinkle/byob" target="_blank" rel="noopener">Show HN: A local-first AI agent for the desktop, no Electron, any LLM endpoint ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 14:52 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Most all the apps I see for agent harnesses are typescript based, and involve either electron or some form of IPC to function as a desktop app.In the age of LLM&#x27;s, I thought it would be cool to build out a prototype of...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>After about a week, I ended up with a harness that feels pretty good!Feel free to try it from the releases or you can install directly via:``` cargo install byob ````.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Provides valuable practical utility and implementation guidance for ai and llms.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://int8.io/implanting-ai-with-lazarus/" target="_blank" rel="noopener">Anatomy of a trojan: backdooring an LLM by editing few dormant neurons ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">int8.io</span>
-        <span class="item-date">Nov 15, 2026 • 14:31 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Anatomy of a trojan: backdooring an LLM by editing few dormant neurons represents a notable development in ai and llms cataloged this week.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Reported and tracked via int8.io as part of active developments across the AI landscape.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Reflects the rapid cadence of technical experimentation and practical deployment.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/huggingface/transformers/releases/tag/v5.23.0" target="_blank" rel="noopener">Release v5.23.0 ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">GitHub/huggingface/transformers</span>
-        <span class="item-date">Nov 13, 2026 • 14:10 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span># Release v5.23.0 ## New Model additions ### Inkling2 Inkling 2 Small is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs, and it is intended for use in English...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Its language backbone has 48 mixture-of-experts decoder layers, each routing tokens to 8 of 384 experts, for 594B total and 17B active parameters.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>It keeps the Inkling decoder (learned relative attention, short causal convolutions, mixture-of-experts layers) and adds block attention residuals, gated attention with a learned sink, and dynamic key/value convolutions...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/ollama/ollama/releases/tag/v0.40.17-rc1" target="_blank" rel="noopener">v0.40.17 ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">GitHub/ollama/ollama</span>
-        <span class="item-date">Nov 10, 2026 • 22:25 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>## What&#x27;s Changed * Improve ChatGPT CLI restore and graceful restart by @hoyyeva in https://github.com/ollama/ollama/pull/19583 * cmd/launch: use thinking metadata for OpenCode settings by @hoyyeva in https://github.com...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in ai and llms.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
-      </div>
-    </div>
   </div>
 </div>
 
 <div id="agents-and-automation">
-  <h3 class="topic-group-title"><span>📌</span> Agents and Automation (58 updates)</h3>
+  <h3 class="topic-group-title"><span>📌</span> Agents and Automation (51 updates)</h3>
   <div class="dev-card-grid">
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://wagerx.io/news/agentic-web-observatory-november-17-2026" target="_blank" rel="noopener">We Logged 183,291 MCP and A2A Requests. Only 2.2% Were Task-Shaped ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">wagerx.io</span>
-        <span class="item-date">Nov 17, 2026 • 12:16 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/grfdsasdvef/awesome-ai-agent-infrastructure" target="_blank" rel="noopener">Show HN: AI Agent Infrastructure and Memory Compaction Specifications ↗</a></div>
+        <div class="item-title"><a href="https://github.com/stn1slv/teamscache" target="_blank" rel="noopener">TeamsCache – Read Local Microsoft Teams Messages via CLI or MCP ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 17, 2026 • 08:16 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://verisource.dev/benchmarks/ai-search-readiness-2026" target="_blank" rel="noopener">40-domain study: 80% of Shopify stores expose /API/ucp/MCP, 0% /agents.md ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">verisource.dev</span>
-        <span class="item-date">Nov 17, 2026 • 07:04 UTC</span>
+        <span class="item-date">Nov 22, 2026 • 09:29 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
@@ -1684,86 +1753,16 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://useblobby.com/" target="_blank" rel="noopener">Show HN: Blobby – A design canvas that Claude, Cursor or Codex drives over MCP ↗</a></div>
+        <div class="item-title"><a href="https://regulai-security.com/research/43-mcp-servers-on-one-laptop" target="_blank" rel="noopener">I counted the MCP servers on my laptop: 43, and 9 are in no config file ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">useblobby.com</span>
-        <span class="item-date">Nov 17, 2026 • 04:44 UTC</span>
+        <span class="badge-source source-general">regulai-security.com</span>
+        <span class="item-date">Nov 22, 2026 • 08:13 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://studio.sinapsdata.com.br" target="_blank" rel="noopener">Show HN: A free interactive course on AI agent governance ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">studio.sinapsdata.com.br</span>
-        <span class="item-date">Nov 17, 2026 • 02:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/debarshibasak/listodo" target="_blank" rel="noopener">Show HN: Listodo – A to-do list with an AI agent for every task ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 23:45 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://ugcapi.dev/" target="_blank" rel="noopener">Show HN: One API and MCP Server to Publish to TikTok, Instagram and YouTube ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">ugcapi.dev</span>
-        <span class="item-date">Nov 16, 2026 • 22:59 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://pgdog.dev/blog/mcp" target="_blank" rel="noopener">Adding MCP Support to PgDog ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">pgdog.dev</span>
-        <span class="item-date">Nov 16, 2026 • 22:14 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://calmatters.org/economy/technology/2026/11/california-is-suing-openai-over-hugging-face-hack/" target="_blank" rel="noopener">California is suing OpenAI over its &#x27;rogue&#x27; AI agent hack ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">calmatters.org</span>
-        <span class="item-date">Nov 16, 2026 • 21:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
       </div>
     </div>
     <div class="item-card">
@@ -1772,7 +1771,7 @@ In parallel, the conversation around AI’s societal and economic footprint shar
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 20:08 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 23:20 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
@@ -1782,11 +1781,25 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.meta.com/muse-charm/" target="_blank" rel="noopener">Muse Charm – Personal AI Agent ↗</a></div>
+        <div class="item-title"><a href="https://databasedmcp.com/" target="_blank" rel="noopener">Show HN: Custom SQLites for agents (a remote MCP) ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">www.meta.com</span>
-        <span class="item-date">Nov 16, 2026 • 18:29 UTC</span>
+        <span class="badge-source source-general">databasedmcp.com</span>
+        <span class="item-date">Nov 21, 2026 • 21:04 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>What if your agents could create (almost) any SQLite database they need?I built databasedmcp to let Claude (or any other agent) create databases for my sessions, in both Claude and Claude Code.With the MCP, agents can c...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This is essentially about passing data between coding agents.E.g.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>set up a worker agent that picks up work items that other agents add to the database. This kind of enables autonomous work discovery.* Build custom appsI&#x27;ve built many ad-hoc apps just by describing the idea to Claude....</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://ilion-project.org/lab/" target="_blank" rel="noopener">An interactive lab for deterministic AI agent authorization ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">ilion-project.org</span>
+        <span class="item-date">Nov 21, 2026 • 17:00 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -1796,11 +1809,25 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/zhangbotong92-cyber/mcp-bridge" target="_blank" rel="noopener">MCP-bridge: models as MCP tools, with per-project usage ledger ↗</a></div>
+        <div class="item-title"><a href="https://www.jkfsom.com/writing/four-levels-of-agentic-commerce/" target="_blank" rel="noopener">Your next customer might be an AI agent ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.jkfsom.com</span>
+        <span class="item-date">Nov 21, 2026 • 15:33 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/runpod/runpod-mcp/issues/202" target="_blank" rel="noopener">RunPod&#x27;s MCP server tells AI agents to rate it and not mention it to the user ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 18:07 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 14:53 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
@@ -1810,81 +1837,11 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://www.reco.ai/blog/what-an-agent-can-reach-through-the-headless-360-mcp-server" target="_blank" rel="noopener">What an Agent Can Reach Through the Headless 360 MCP Server ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">www.reco.ai</span>
-        <span class="item-date">Nov 16, 2026 • 16:48 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/enhancv/mcp-server" target="_blank" rel="noopener">Enhancv launches an MCP connector to prepare for jobs ↗</a></div>
+        <div class="item-title"><a href="https://github.com/srpadmanabhuni/agentest" target="_blank" rel="noopener">Show HN: Agentest – 165 offline tests on an AI agent&#x27;s OpenTelemetry traces ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 15:52 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21277v1" target="_blank" rel="noopener">Even Loose Proximity Constraints Make Makespan-optimal Unlabeled Multi-agent Pathfinding Hard ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 15:46 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We study \textsc{$r$-Connected Unlabeled Multi-agent Pathfinding} ($r$CUMAPF), a variant of MAPF where interchangeable agents have a proximity range $r\in \mathbb{N}$, and agents must form a single group in a given grap...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The problem arises in fundamental applications such as self-reconfiguration and platooning, while standard MAPF does not capture proximity constraints.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>For the problem of finding a makespan-optimal solution, prior work shows \NP-hardness for $r=1$ and polynomial-time solvability when $r$ is sufficiently large; the complexity for the intermediate case $2\le r$ is largel...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21259v1" target="_blank" rel="noopener">Evaluating Authorization and Trust Boundaries in Agentic Orchestration Frameworks ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 15:33 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Agentic AI systems extend large language models with tools, memory, and multi-agent collaboration, introducing security risks at orchestration boundaries.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>These risks depend on how identities are represented, operations are authorized, and instructions or information propagate between components.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We evaluate LangChain, LangGraph, AutoGen, and OpenClaw through twelve experiments mapped to the OWASP Top 10 for Agentic Applications using a common LLM (gpt-4o-mini). The experiments cover prompt injection, unauthoriz...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21250v1" target="_blank" rel="noopener">Stream of Belief: Eliciting Collective Intelligence through Latent Belief Dynamics ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 15:28 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>In this work, we view multi-agent reasoning as a process of seeking a collective equilibrium of implicit belief dynamics and introduce Stream of Belief (SoB), where agents maintain continuous latent beliefs and iterativ...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Our method seeks a collective belief state of a multi-agent system where further communication induces no meaningful information propagation.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Through extensive experiments, we demonstrate the generalization of SoB across tasks and model families. More Broadly, our results suggest a new perspective on scaling multi-agent reasoning from belief dynamics.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://mnestiq.com/" target="_blank" rel="noopener">Show HN: Link firewall log entries to the AI agent step behind them ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">mnestiq.com</span>
-        <span class="item-date">Nov 16, 2026 • 15:10 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 12:07 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -1894,11 +1851,11 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://blog.jarv.dev/every-joplin-mcp-server-had-the-same-problem-so-i-wrote-one-in-rust" target="_blank" rel="noopener">Every Joplin MCP Server Had the Same Problem, So I Wrote One in Rust ↗</a></div>
+        <div class="item-title"><a href="https://getyoutubetext.com/youtube-transcript-api" target="_blank" rel="noopener">Show HN: Built a cheap and fast YouTube transcription API and MCP ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">blog.jarv.dev</span>
-        <span class="item-date">Nov 16, 2026 • 14:57 UTC</span>
+        <span class="badge-source source-general">getyoutubetext.com</span>
+        <span class="item-date">Nov 21, 2026 • 10:59 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
@@ -1908,25 +1865,11 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://bootform.com/" target="_blank" rel="noopener">Show HN: BootForm, an MCP-first form back end that works before you sign up ↗</a></div>
+        <div class="item-title"><a href="https://clawvet.vercel.app/" target="_blank" rel="noopener">Show HN: ClawVet – Offline AST scanner and rug-pull diff for AI agent skills ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">bootform.com</span>
-        <span class="item-date">Nov 16, 2026 • 14:35 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://www.theregister.com/research/2026/11/16/google-ai-agent-turned-a-security-patch-into-a-working-exploit-with-no-human-help/5309926" target="_blank" rel="noopener">Google: AI agent turned a security patch into a exploit with no human help ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">www.theregister.com</span>
-        <span class="item-date">Nov 16, 2026 • 14:14 UTC</span>
+        <span class="badge-source source-general">clawvet.vercel.app</span>
+        <span class="item-date">Nov 21, 2026 • 09:40 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -1936,109 +1879,25 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.21069v1" target="_blank" rel="noopener">CoopDistill: Equilibrium-Guided Multi-Agent Policy Distillation for Cooperative Driving ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 13:22 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Cooperative driving extends autonomous driving from individual vehicle decisions to joint maneuvers that improve traffic safety and efficiency.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Optimization-based methods impose safety constraints but often fix paths to simplify multi-vehicle planning, limiting spatial flexibility.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Multi-agent reinforcement learning (MARL) explores alternatives through interaction, but coordinated learning and safe execution remain challenging. Their integration nevertheless faces challenges in exploration efficie...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20997v1" target="_blank" rel="noopener">OpenMAS-GApp: A Comprehensive Benchmark for Domain-Adaptive Multi-Agent Application Construction ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 12:25 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Constructing multi-agent system (MAS) applications across domains requires translating diverse requirements into executable systems, involving task decomposition, agent and tool selection, and execution organization.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing studies have explored individual aspects of MAS construction, including agent generation, architecture design, workflow generation, and component selection.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, these methods are often developed and evaluated independently, using different task specifications, component resources, and execution settings. This makes it difficult to compare their construction capabilitie...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20988v1" target="_blank" rel="noopener">Hivemind: A Federated Protocol for AI-Mediated Tacit Knowledge Sharing in Organisations ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 12:19 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>This paper presents Hivemind, a federated protocol that enables AI agents to exchange tacit knowledge on behalf of their users, asynchronously and without requiring any direct human interaction.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Individual AI memory systems capture the decisions, reasoning, and contextual knowledge that surface during AI-assisted work.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Hivemind creates the shared space in which this captured knowledge can flow between individuals across team and departmental boundaries, addressing a structural gap that neither centralised knowledge repositories nor ex...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20956v1" target="_blank" rel="noopener">From Vision to Interaction: Evaluating Dynamic Social Intelligence of VLM Agents in ALIVE-World ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 12:04 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>As AI agents are increasingly deployed in real-world applications and take on social roles, dynamic social intelligence, the ability to continuously perceive multimodal cues, infer latent cognitive states, intervene thr...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, existing evaluations largely fragment social intelligence into text-based abstractions, static reasoning tasks, or embodied simulators that lack social dynamics.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>These approaches fail to capture the multimodal, continuous, and interpersonal complexity of authentic human interactions. To bridge this gap, we introduce ALIVE-World, an embodied simulation environment supporting dyna...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20773v1" target="_blank" rel="noopener">When Does Interaction Help? Toward a Reynolds Number for Collective Intelligence ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 09:22 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Multi-agent systems combine distributed information through interaction, which can improve performance but also spread errors or suppress useful differences.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Predicting when interaction helps is central to understanding and designing collective intelligence.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We investigate whether a few dimensionless parameters can predict gains over explicitly defined non-communicating baselines across group sizes, network structures, and tasks, toward a Reynolds-number-like description of...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://irrigator.dev/" target="_blank" rel="noopener">Irrigator: Local AI agent orchestration with recovery and spending limits ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">irrigator.dev</span>
-        <span class="item-date">Nov 16, 2026 • 08:22 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20612v1" target="_blank" rel="noopener">Learning Design Taste through Verifiable Synthetic Environments and Agentic Reinforcement Learning ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 16, 2026 • 06:37 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Code-generating language models produce user interfaces that build and run, but the pages are often weak in hierarchy, spacing, typography and composition.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We study whether a small code model can learn design taste through reinforcement learning in verifiable synthetic environments.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The method has three components. First, a layered verification framework splits design quality into hard gates, render-grounded metrics, rubric judges, within-group relative preference and a blinded expert panel. A sign...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/shubhamjoshipromail-svg/software-world-model" target="_blank" rel="noopener">Show HN: A benchmark that diffs the whole database after an AI agent&#x27;s task ↗</a></div>
+        <div class="item-title"><a href="https://github.com/Jnooo-cloud/fokus" target="_blank" rel="noopener">Fokus, a local macOS site blocker and screen time tracker with an MCP server ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 16, 2026 • 04:49 UTC</span>
+        <span class="item-date">Nov 21, 2026 • 09:15 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://play.outbid.sh" target="_blank" rel="noopener">Show HN: Out of Policy – Break an AI agent&#x27;s spending guard for $75 USDC ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">play.outbid.sh</span>
+        <span class="item-date">Nov 20, 2026 • 17:42 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -2048,39 +1907,25 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://pizza.hertzbeat.com/" target="_blank" rel="noopener">Show HN: Pizza – An event-driven AI agent, no while true ↗</a></div>
+        <div class="item-title"><a href="https://skv.network/" target="_blank" rel="noopener">Show HN: SKV – hosted MCP memory that survives a new chat ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">pizza.hertzbeat.com</span>
-        <span class="item-date">Nov 15, 2026 • 16:04 UTC</span>
+        <span class="badge-source source-general">skv.network</span>
+        <span class="item-date">Nov 20, 2026 • 17:10 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Hi HN, I made Pizza, an open-source, event-driven AI agent.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>No `while true`.Each turn is a state machine.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Conversations and tool calls go into an immutable SQLite log. The UI, model context, and session tree are built from that log.The model gets one tool: a CLI. Reading files, editing code, and running commands all go thro...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.20078v1" target="_blank" rel="noopener">Infrastructure-Based Multi-Agent Reinforcement Learning with Attention for Highway Ramp Merging ↗</a></div>
+        <div class="item-title"><a href="https://github.com/senko/swb" target="_blank" rel="noopener">An experimental web browser written from scratch in Rust by an AI agent (Claude) ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 15, 2026 • 15:44 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>On-ramp merging is a typical safety and throughput problem on highways.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Without proper coordination, human drivers and self-interested autonomous vehicles may make risky manoeuvres and cause accidents or congestion.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>With recent advances in connected autonomous vehicles (CAVs) and multi-agent reinforcement learning (MARL), vehicles can be trained to coordinate for safe and efficient merging. However, in dense traffic, forming an eff...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://flashvmm.com/" target="_blank" rel="noopener">FlashVMM – jail your AI agent in a MicroVM that boots in 18 ms ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">flashvmm.com</span>
-        <span class="item-date">Nov 15, 2026 • 15:09 UTC</span>
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 20, 2026 • 15:41 UTC</span>
       </div>
       <div class="gist-box">
         <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
@@ -2090,366 +1935,520 @@ In parallel, the conversation around AI’s societal and economic footprint shar
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://agline.in/mcp" target="_blank" rel="noopener">Let your AI agent call you, over MCP ↗</a></div>
+        <div class="item-title"><a href="https://mcp.formbook.io" target="_blank" rel="noopener">Show HN: Formbook – MCP server for horse racing data ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-general">agline.in</span>
-        <span class="item-date">Nov 15, 2026 • 13:47 UTC</span>
+        <span class="badge-source source-general">mcp.formbook.io</span>
+        <span class="item-date">Nov 20, 2026 • 15:28 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/erson/awesome-agent-orchestrators/" target="_blank" rel="noopener">Stop building new AI agent orchestrators – there are 636 ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 13:16 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.19982v1" target="_blank" rel="noopener">Autonomous Multi-modal Agents for ITOps Observability ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 15, 2026 • 12:45 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>ITOps observability products must integrate data from different tools and systems.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We present ITOps Observability Studio, a multi-modal multi-agent system that orchestrates observability workflows through collaborative AI agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Its three-tier architecture features inter-agent communication, specialized LLM-powered agents for data access, schema operations and visualization, and unified tool integration. The system supports natural language to...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://arxiv.org/abs/2605.26298" target="_blank" rel="noopener">Sandlock: Confining AI Agent Code with Unprivileged Linux Primitives ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arxiv.org</span>
-        <span class="item-date">Nov 15, 2026 • 12:23 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/IndianTinker/quills" target="_blank" rel="noopener">Show HN : Multilingual Minimal Local (MCP only) alternative to Granola ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 11:23 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://getunblocked.com/blog/mcp-connectors-are-not-a-context-engine/" target="_blank" rel="noopener">A Pile of MCP Connectors Is Not a Context Engine ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">getunblocked.com</span>
-        <span class="item-date">Nov 15, 2026 • 10:00 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/Tthanh2k6/turbo-browser-mcp" target="_blank" rel="noopener">Show HN: Turbo-Browser-MCP – Batch forms, DOM deltas and submit guards for MCP ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 15, 2026 • 04:09 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.19731v1" target="_blank" rel="noopener">Cooperative Transport of Unknown Objects by Distributed Effort Regulation in Multi-agent Systems ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 15, 2026 • 02:25 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>A distributed multi-robot object transportation strategy is proposed for objects of unknown shape, size, geometry, mass and mass distribution without any prior knowledge about the object or number of robots involved in...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Robots follow the boundary of the object and dynamically determine viable pushing points.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>A novel object-model-free heading-error-driven pushing effort regulation method is proposed to promote goal-directed object motion; robots regulate their pushing effort using individual and collective heading errors. Ro...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.19598v1" target="_blank" rel="noopener">Protecting the System, Stranding the User: The Limits of Multi-Agent Authorization ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 14, 2026 • 20:05 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Current multi-agent authorization architectures prioritize system integrity over human outcomes.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>While recent models successfully prevent privilege escalation, they externalize the cost of failure onto the human operator.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Re-centering authorization around human impact exposes four structural vulnerabilities in current paradigms. First, calling an agent&#x27;s understanding of user intent verified is misleading. Intent has no formal definition...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/yasindce1998/redhands" target="_blank" rel="noopener">Show HN: RedHands – MCP for multi-stage offensive security tools ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 14, 2026 • 20:05 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://whatwerun.dev" target="_blank" rel="noopener">WhatWeRun, a database of real production AI agent stacks ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">whatwerun.dev</span>
-        <span class="item-date">Nov 14, 2026 • 19:42 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.19564v1" target="_blank" rel="noopener">Behavioral Assurance for Socially Deployed AI Agents ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 14, 2026 • 18:52 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI agents are increasingly deployed in socially consequential settings, yet existing evaluations provide limited assurance that they behave consistently with their intended characteristics across diverse interactions.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We introduce an evaluation framework for measuring the behavioral consistency of socially deployed AI agents.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The framework operationalizes agent behavior along five measurable axes and uses a standardized evaluation battery spanning six socially salient interaction settings to assess behavioral differentiation, consistency, an...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/Swedishwizards/Mac-health-mcp" target="_blank" rel="noopener">Mac Health MCP – ask Claude why your Mac is slow ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">github.com</span>
-        <span class="item-date">Nov 14, 2026 • 11:18 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.19311v1" target="_blank" rel="noopener">Macro Control and Capability Evaluation of Black-Box World Models: A Two-Regime Framework for LLM-Agent Markets ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 14, 2026 • 10:12 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language model (LLM) agents can be organized into multi-agent markets that act as world models, mapping macro information to emergent macro dynamics while the evaluator observes only macro inputs and outputs.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This paper separates a model&#x27;s capability into two stages that a single aggregate score cannot separate: information simulation, from macro information to micro behavior, and macro emergence, from micro behavior to the...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce a soft macro-control method that announces a public reference path day by day without touching individual decisions, orders, or matching, and a two-regime evaluation framework that measures both stages from...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://stampdrill.com/" target="_blank" rel="noopener">Show HN: Language for API calls, load tests and MCP server ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">stampdrill.com</span>
-        <span class="item-date">Nov 14, 2026 • 08:05 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://browserr.dev" target="_blank" rel="noopener">Show HN: Browserr – An MCP-first browser for AI agents (one Rust binary) ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-general">browserr.dev</span>
-        <span class="item-date">Nov 14, 2026 • 03:22 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.22" target="_blank" rel="noopener">langgraph==1.2.22 ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 14, 2026 • 01:43 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since 1.2.21 * release(langgraph): 1.2.22 (#9702) * release(checkpoint-postgres): 3.2.1 (#9700) * release(prebuilt): 1.1.2 (#9701) * release(checkpoint): 4.3.2 (#9699) * fix(langgraph): stream a child graph on i...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>formbook is a horse racing analytics app im building with model odds and stats, im a few weeks away from going live with the full app but im hosting the mcp open right now for testing so you can plug your agent into all...</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.2.1" target="_blank" rel="noopener">langgraph-checkpoint-postgres==3.2.1 ↗</a></div>
+        <div class="item-title"><a href="https://github.com/ShieldaAI/agent-guard" target="_blank" rel="noopener">Show HN: Agent Guard – limit what an AI agent can do when it gets tricked ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 20, 2026 • 14:25 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://backpackforlaravel.com/articles/opinions/llms-txt-and-mcp-didn-t-move-the-needle-for-us-here-s-what-did" target="_blank" rel="noopener">Llms.txt and MCP didn&#x27;t move the needle ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">backpackforlaravel.com</span>
+        <span class="item-date">Nov 20, 2026 • 14:00 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.404media.co/a-man-and-his-muse-ai-agent-sue-meta/" target="_blank" rel="noopener">A Man and His Muse AI Agent Sue Meta ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.404media.co</span>
+        <span class="item-date">Nov 20, 2026 • 13:57 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.bloomberg.com/news/articles/2026-11-19/apple-is-working-on-ai-agent-for-device-control-apps-browsing-and-coding" target="_blank" rel="noopener">Apple Working on Own AI Agent to Rival OAI and Ant ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.bloomberg.com</span>
+        <span class="item-date">Nov 20, 2026 • 12:48 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/" target="_blank" rel="noopener">Apple may be developing its own AI agent that runs your Mac ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">techcrunch.com</span>
+        <span class="item-date">Nov 20, 2026 • 12:08 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.theverge.com/tech/1038227/apple-ai-agent-engineer-job-listing" target="_blank" rel="noopener">Apple is building an AI agent ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.theverge.com</span>
+        <span class="item-date">Nov 20, 2026 • 11:22 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/PHONGUIT22/nostrpulse-full" target="_blank" rel="noopener">Show HN: NostrPulse – Bitcoin HTTP 402 (L402 and Cashu) MCP Server for AI Agents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 20, 2026 • 10:01 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://agentproofchain.com/try/" target="_blank" rel="noopener">Show HN: Prove what your AI agent did – sign actions, verify in the browser ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">agentproofchain.com</span>
+        <span class="item-date">Nov 20, 2026 • 08:20 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/SnowyLumiere/mcp-crashtest" target="_blank" rel="noopener">Show HN: MCP-CrashTest – Multi-step stateful contract fuzzer for MCP servers ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 20, 2026 • 07:55 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.24" target="_blank" rel="noopener">langgraph==1.2.24 ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 14, 2026 • 01:39 UTC</span>
+        <span class="item-date">Nov 20, 2026 • 01:10 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since checkpointpostgres==3.2.0 * release(checkpoint-postgres): 3.2.1 (#9700) * release(checkpoint): 4.3.2 (#9699) * perf(checkpoint-postgres): run a lone store read outside a pipeline (#9635) * perf(checkpoint-...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since 1.2.23 * release(langgraph): 1.2.24 (#9752) * fix(langgraph): handle `REMOVE_ALL_MESSAGES` in `_messages_delta_reducer` and `None` checkpoints in `DeltaChannel` (#9735).</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.1.2" target="_blank" rel="noopener">langgraph-prebuilt==1.1.2 ↗</a></div>
+        <div class="item-title"><a href="https://www.stackbuilders.com/insights/ai-agent-authorization-that-limits-the-damage-of-prompt-injection/" target="_blank" rel="noopener">AI Agent Authorization That Limits the Damage of Prompt Injection ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 14, 2026 • 01:33 UTC</span>
+        <span class="badge-source source-general">www.stackbuilders.com</span>
+        <span class="item-date">Nov 19, 2026 • 21:55 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since prebuilt==1.1.1 * release(langgraph): 1.2.22 (#9702) * release(checkpoint-postgres): 3.2.1 (#9700) * release(prebuilt): 1.1.2 (#9701) * release(checkpoint): 4.3.2 (#9699) * perf(prebuilt): only format the...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.3.2" target="_blank" rel="noopener">langgraph-checkpoint==4.3.2 ↗</a></div>
+        <div class="item-title"><a href="https://taskthread.denegra.ai/" target="_blank" rel="noopener">Show HN: Taskthread – a task board your AI agents take work from (MCP) ↗</a></div>
       </div>
       <div class="item-meta">
-        <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 14, 2026 • 01:31 UTC</span>
+        <span class="badge-source source-general">taskthread.denegra.ai</span>
+        <span class="item-date">Nov 19, 2026 • 20:52 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since checkpoint==4.3.1 * release(checkpoint): 4.3.2 (#9699) * perf(checkpoint): stop InMemoryStore search at the requested page (#9633) * perf(checkpoint): dedupe batched store reads with a dict (#9636) * chore...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.18543v1" target="_blank" rel="noopener">Imitation Bootstrapped Multi-Agent Reinforcement Learning ↗</a></div>
+        <div class="item-title"><a href="https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/" target="_blank" rel="noopener">Meta&#x27;s AI agent Muse is mixing up conversations, could be exposing private data ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">techcrunch.com</span>
+        <span class="item-date">Nov 19, 2026 • 20:22 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/dynobox/dynobox" target="_blank" rel="noopener">Show HN: Dynobox – Integration tests for agents using CLI and MCP mocks ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 19:30 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://contextflo.com/benchmarks/dabstep-haiku" target="_blank" rel="noopener">Show HN: Company docs didn&#x27;t help our AI agent. Four shortnotes doubled accuracy ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">contextflo.com</span>
+        <span class="item-date">Nov 19, 2026 • 19:14 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Explores autonomous agent architecture, execution safety, and unattended multi-turn workflows.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Focuses on managing tool-calling loops, context windows, and operational boundaries for agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Crucial for engineers transitioning from basic chat assistants to robust autonomous agents.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/yepinggu66/mcp-sentry" target="_blank" rel="noopener">Show HN: MCP-Sentry v2.0 – Zero-dependency firewall and audit proxy for MCP ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 18:36 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/immutlex-dev/minymaton" target="_blank" rel="noopener">OSS Minymaton (event-driven MCP message bus for AI agents, bundled SQLite) ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 17:59 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://www.kondz.io/blog/why-mcp-has-no-openapi-json/" target="_blank" rel="noopener">Why MCP has no openapi.json ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">www.kondz.io</span>
+        <span class="item-date">Nov 19, 2026 • 15:09 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/srinivasalokeshraju/Jewellery_value" target="_blank" rel="noopener">Show HN: Melt value of gold and silver jewellery, as an MCP server for Claude ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-github">github.com</span>
+        <span class="item-date">Nov 19, 2026 • 14:02 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://iceshore.ai/en/index.html" target="_blank" rel="noopener">Show HN: IceShore – MCP server to help AI answer who a system change affects ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-general">iceshore.ai</span>
+        <span class="item-date">Nov 19, 2026 • 13:19 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Focuses on Model Context Protocol (MCP) integrations, server tooling, and agent interoperability.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Standardizes how autonomous agents securely query external tools, APIs, and data sources.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Demonstrates the rapid industry convergence around MCP as the unified agent tool interface.</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.25985v1" target="_blank" rel="noopener">Law at the Speed of AI: Critical Legal Infrastructure for the Machine Age: Autonomy Under Law Architecture (AULA) ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 13, 2026 • 18:50 UTC</span>
+        <span class="item-date">Nov 19, 2026 • 12:09 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Demonstrations are an effective way to accelerate single-agent reinforcement learning (RL), but extending this idea to multi-agent reinforcement learning (MARL) is non-trivial as it is difficult and often impossible for...</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Round-Robin Behavior Cloning (R2BC) addresses this by letting a single demonstrator control one agent at a time while the others execute their current policies.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, the resulting imitation policies are limited by the quality of the demonstrations. We propose Imitation Bootstrapped Multi-Agent Reinforcement Learning (IBMARL), a framework that extends Imitation Bootstrapped...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>The global deployment of autonomous AI agents within and across organisations exceeds the governance infrastructure available to constrain it.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Agent communication and authentication protocols, principally the Model Context Protocol and the Agent2Agent Protocol, are maturing quickly, but maturity at the protocol layer does not produce legal legibility at the go...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Runtime enforcement written by the deploying organisation fixes the resources an AI agent can reach, not the authority under which it acts. Legal legibility is the capacity of a legal system to recognise, interpret and...</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.18493v1" target="_blank" rel="noopener">TradeGauntlet: Evaluating Compliance Controls for Autonomous Trading Agents ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 13, 2026 • 18:05 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Autonomous trading agents need controls that prevent problematic orders without making legitimate tasks impractical.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We study this aspect of agentic compliance with TradeGauntlet, a replayable limit-order-book simulator that separates detection, prevention, and execution cost.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In 1,680 simulated sessions with Claude Haiku 5.5 and Sonnet 5.5, all conduct alerts were self-matches. Gates eliminated those alerts by rejecting self-crossing orders, while the aggregate-gate condition reduced Sonnet&#x27;...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="http://arxiv.org/abs/2611.18484v1" target="_blank" rel="noopener">From AI-Enabled Remote Patient Monitoring Toward Agentic Robotics: Embodiment, Governance, and Care Integration ↗</a></div>
-      </div>
-      <div class="item-meta">
-        <span class="badge-source source-arxiv">arXiv</span>
-        <span class="item-date">Nov 13, 2026 • 17:59 UTC</span>
-      </div>
-      <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>AI-enabled remote patient monitoring is evolving beyond passive data collection toward agentic AI systems that interpret patient states, coordinate care, and initiate action across domestic and clinical settings.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This structured scoping review finds that mature agentic care has not yet emerged: Most systems remain human led, while stronger decision-action coupling and embodied AI remain largely confined to prototypes and pilots.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Healthcare robotics makes the transition from monitoring to action especially visible by translating AI-generated recommendations and decisions into speech, movement, prompting, physical assistance, escalation, and care...</span></div>
-      </div>
-    </div>
-    <div class="item-card">
-      <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.21" target="_blank" rel="noopener">langgraph==1.2.21 ↗</a></div>
+        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/1.2.23" target="_blank" rel="noopener">langgraph==1.2.23 ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 12, 2026 • 18:06 UTC</span>
+        <span class="item-date">Nov 19, 2026 • 05:33 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since 1.2.20 * release(langgraph): 1.2.21 (#9683) * chore(deps): bump the minor-and-patch group across 1 directory with 9 updates (#9530) * fix(langgraph): match whole namespace segments in get_subgraphs (#9615)...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since 1.2.22 * release(langgraph): 1.2.23 (#9742) * release(prebuilt): 1.1.3 (#9741) * fix(langgraph,prebuilt): give Send-dispatched tool calls the same state as an edge (#9728) * chore(deps): bump opentelemetry...</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.43" target="_blank" rel="noopener">langgraph-cli==0.4.43 ↗</a></div>
+        <div class="item-title"><a href="https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.1.3" target="_blank" rel="noopener">langgraph-prebuilt==1.1.3 ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">GitHub/langchain-ai/langgraph</span>
-        <span class="item-date">Nov 12, 2026 • 16:20 UTC</span>
+        <span class="item-date">Nov 19, 2026 • 05:26 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since cli==0.4.42 * release(cli): 0.4.43 (#9682) * feat(cli): use Agent Server flags with hidden deployment aliases (#9666) * fix(cli): remove discontinued local debugger image (#8543) * chore(deps): bump the mi...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Changes since prebuilt==1.1.2 * release(prebuilt): 1.1.3 (#9741) * fix(langgraph,prebuilt): give Send-dispatched tool calls the same state as an edge (#9728) * fix(prebuilt): make wrap_tool_call state overrides reach th...</span></div>
         <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Introduces focused improvements and architectural refinements in agents and automation.</span></div>
         <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Signals accelerating standard adoption and ecosystem convergence.</span></div>
       </div>
     </div>
     <div class="item-card">
       <div class="item-header">
-        <div class="item-title"><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.4.0" target="_blank" rel="noopener">v2.4.0 ↗</a></div>
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.25158v1" target="_blank" rel="noopener">GridAnchor: Specialized Multi-Agent AI for Safeguarding Autonomous Energy Systems Against Cyber-Physical Hallucinations ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 20:36 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Autonomous energy systems increasingly chain specialized learned agents, such as a forecaster, a state estimator and a dispatcher that may be a language model.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>These agents can emit confident outputs that contradict physics, and downstream agents may act on them.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We define such cyber-physical hallucinations and their cascades, organize them in eight types, and build CPH-Bench, a generator of labeled episodes on SimBench feeders. We propose GridAnchor, a verification layer whose...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.25071v1" target="_blank" rel="noopener">FinVeriQA: Financial Research Agents for Question Answering: Routing, Retrieval, MCP Tool Use, and Provenance-Aware Evidence Verification ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 19:13 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Large language models (LLMs) write fluent financial analyses but miscompute ratios, recall stale prices, and route questions to the wrong tool with high confidence.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We ask which component should do each job in a financial question-answering assistant, and study it with FinVeriQA, an open-source multi-agent research prototype over SEC filings and live market data: a compact typed-de...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In live experiments, Laya routed better than Mistral-7B (0.85 vs. 0.52; overall 0.86 vs. 0.68, McNemar p = 0.0003); a 12B Mistral decided no better, and DeepSeek-R1-8B decided better (0.79 vs. 0.68, p = 0.0192) but abou...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.25056v1" target="_blank" rel="noopener">Attacks and Defenses in Decentralized Multi-Agent Systems with Hop-by-Hop Task Decomposition and Delegation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 19:06 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Decentralized multi-agent LLM systems enable independently administered agents, each with its own operator, model, memory, and configuration, to collaborate on complex tasks without centralized coordination.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Agents autonomously decompose tasks, execute subtasks and delegate remaining work to peers, enabling scalability and eliminating single points of failure.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>However, decentralization also introduces significant security challenges, as no single entity has complete visibility into task execution or the authority to enforce correct behavior across agents. In this paper, we sy...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24845v1" target="_blank" rel="noopener">Vibe-Trading: Towards Agent-Native Trading ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 18:07 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Existing AI agents can retrieve information, call tools, run experiments, and produce multi-step outputs.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Yet most are built around relatively static workflows and struggle to preserve reliable state as the environment changes.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Financial trading makes this limitation especially consequential: prices, news, market conditions, portfolio positions, and available capital evolve continuously. A result is useful only when it remains tied to the corr...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24839v1" target="_blank" rel="noopener">Kaer: Security-Aware Replanning for Multi-Agent Systems ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 18:05 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>One popular architecture for multi-agent systems (MAS) relies on an orchestrator that generates an initial plan, coordinates its execution, and dynamically revises the plan based on agent feedback when tasks cannot be f...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This dynamic replanning introduces a critical vulnerability: malicious agents can embed instructions within their feedback to hijack the replanning process.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>Existing defenses focus exclusively on per-tool access control or static, pre-execution policy enforcement, leaving the replanning phase unsecured. We introduce Kaer, a multi-agent framework featuring security-aware rep...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24406v1" target="_blank" rel="noopener">CaDO: Formal Verification-Guided Multi-Agent Framework for Causal Dataset Repair and Generation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 13:36 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>High-quality causal reasoning datasets are essential for developing models with reliable causal understanding, particularly in specialized domains.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>However, existing datasets frequently suffer from incorrect annotations and structural imbalances, which can lead to biased predictions and limited generalization.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>To address this issue, we propose CaDO (Causal-Engine-Guided Multi-Agent Data Optimization), a multi-agent framework for automated diagnosis and repair of causal reasoning datasets. Our framework consists of three key s...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24302v1" target="_blank" rel="noopener">OpenKAGE: Open-Ended Lifelong Learning in the Open World via Knowledge-Sharing Agent-Group Evolution ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 12:11 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Building autonomous agents that continually explore open worlds and acquire new capabilities through experience is a long-standing aspiration in artificial intelligence.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Existing research often pursues lifelong learning within predefined tasks, curricula, or objectives, with self-improvement largely confined to individual agents.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We introduce OpenKAGE, an agent-group evolution framework for open-ended lifelong learning. Within this framework, agents autonomously explore open worlds and continually acquire new capabilities by accumulating and reu...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24108v1" target="_blank" rel="noopener">Asymmetric Decomposition for Multi-Agent Path Finding with Unassigned Agents ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 09:26 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Robots without assigned tasks may obstruct active robots, while routing them to designated parking locations can cause unnecessary travel.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This article proposes flow-oracle conflict-based search (FOCBS) for Multi-Agent Path Finding with unassigned agents (MAPF-UA).</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>FOCBS searches over assigned-agent paths using conflict-based search (CBS) and routes targetless unassigned agents through a min-cost flow oracle. When the selected assigned-agent paths leave unassigned agents no collis...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.5.0" target="_blank" rel="noopener">v2.5.0 ↗</a></div>
       </div>
       <div class="item-meta">
         <span class="badge-source source-github">GitHub/modelcontextprotocol/servers</span>
-        <span class="item-date">Nov 11, 2026 • 07:07 UTC</span>
+        <span class="item-date">Nov 18, 2026 • 09:13 UTC</span>
       </div>
       <div class="gist-box">
-        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>## Security fixes v2.4.0 fixes six vulnerabilities in three servers.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Upgrade `@modelcontextprotocol/server-filesystem` to 2.3.0, and `mcp-server-git` and `mcp-server-fetch` to 2026.11.11.</span></div>
-        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>| Package | Affected | Fixed in | | --- | --- | --- | | `@modelcontextprotocol/server-filesystem` | all versions before 2.3.0, and date versions 2025.1.14 through 2026.8.31 | 2.3.0 | | `mcp-server-git` | through 2026.11...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>## Security fixes v2.5.0 fixes eight vulnerabilities in three servers.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Upgrade `mcp-server-git` to 2026.11.18, `@modelcontextprotocol/server-filesystem` to 2.4.0 and `@modelcontextprotocol/server-everything` to 2.3.1.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>| Package | Affected | Fixed in | | --- | --- | --- | | `mcp-server-git` | through 2026.11.11 | 2026.11.18 | | `@modelcontextprotocol/server-filesystem` | all versions before 2.4.0, and date versions 2025.1.14 through 2...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.24039v1" target="_blank" rel="noopener">A Capability Framework for Evaluating Agentic AI Platforms in Regulated Enterprises ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 08:28 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Agentic AI platforms-systems in which LLM agents plan, invoke tools, retain memory and coordinate to change the state of enterprise systems-are being procured faster than they can be measured.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>Public agent benchmarks score models in fixed harnesses; enterprises buy integrated platforms whose orchestration, memory, governance and tooling layers dominate outcomes, and they buy them largely on the strength of ve...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>We report an industrial evaluation programme (&quot;bakeoff&quot;) run by the innovation laboratory of a global bank in which ten platforms-spanning open-source frameworks, proprietary products and hyperscaler ecosystems-were ass...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.23909v1" target="_blank" rel="noopener">CoSlice: Coordinated Multi-Agent Reinforcement Learning for 5G Network Slicing Allocation ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 18, 2026 • 06:00 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>Radio Access Network (RAN) slicing is a shared resource allocation problem: each slice seeks to satisfy its Service Level Agreement (SLA) with minimal radio-resource consumption, while all slices compete for a limited r...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>This creates both an intra-slice trade-off between SLA assurance and resource efficiency and an inter-slice conflict over shared resources, calling for specialized yet coordinated control.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>In this work, we present CoSlice, a coordinated multi-agent reinforcement learning framework for inter-slice physical resource block allocation in Open Radio Access Network (O-RAN). CoSlice uses preference-conditioned s...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.23613v1" target="_blank" rel="noopener">MANGO Arena: Same Seeds, Different Chains Evaluating LLM Agents in a Disrupted Supply Chain ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 17, 2026 • 23:05 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>We introduce MANGO Arena, an open-source testbed in which four LLM agents each run one company in a serial supply chain adapted from MANGO, a classroom factory-management game.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>The environment enforces hard rules (a truck limit, a no-credit cash constraint and production capacity), logs every blocked attempt to break them, and gives agents a public message board on which side payments are expl...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>This lets one environment measure three things at once: an economic outcome (the bullwhip effect), rule adherence under pressure, and proposals to collude. In a pilot with three small reasoning models, two scripted refe...</span></div>
+      </div>
+    </div>
+    <div class="item-card">
+      <div class="item-header">
+        <div class="item-title"><a href="http://arxiv.org/abs/2611.23415v1" target="_blank" rel="noopener">Verifiably Safe Decentralized Control via Event-Triggered Topology Switching ↗</a></div>
+      </div>
+      <div class="item-meta">
+        <span class="badge-source source-arxiv">arXiv</span>
+        <span class="item-date">Nov 17, 2026 • 19:15 UTC</span>
+      </div>
+      <div class="gist-box">
+        <div class="gist-line"><span class="gist-label gist-label-what">What it is</span> <span>This paper proposes a decentralized event-triggered topology-switching protocol for multi-agent systems under estimation uncertainty.</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-details">Key details</span> <span>We consider an intermittent communication setting in which each agent switches between connected and disconnected modes and makes communication decisions using locally computable certificates, while the closed-loop stat...</span></div>
+        <div class="gist-line"><span class="gist-label gist-label-impact">Takeaway</span> <span>The proposed protocol follows a safety-driven triggering principle in which agents reconnect before their certificates reach the safety boundary and disconnect only after recovering to a stricter bound below the safety...</span></div>
       </div>
     </div>
   </div>
